@@ -2,13 +2,17 @@
 "use strict";
 var QS = window.QUESTIONS || [], LECS = window.LECTURES || [];
 var KEY = "mlp-practice-v1", DAYS = [0, 1, 3, 7, 21], DAY = 86400000;
-var TYPES = [["term", "Term ⇄ Symbol", "术语⇄符号"], ["calc", "Symbol ⇄ Computation", "符号⇄计算"], ["pic", "Symbol ⇄ Picture", "符号⇄物理图像"]];
+var TYPES = [["recall", "Recall", "回忆"], ["outline", "Outline", "提纲"], ["term", "Term ⇄ Symbol", "术语⇄符号"], ["calc", "Symbol ⇄ Computation", "符号⇄计算"], ["pic", "Symbol ⇄ Picture", "符号⇄物理图像"]];
 var MODES = [["smart", "Smart (spaced repetition)", "智能复习"], ["new", "New only", "只做新题"], ["mistakes", "Mistakes only", "只做错题"], ["random", "Random", "随机"]];
+var EXAM_FOCUS = ["SURVEY", "L06", "L04", "L05", "L12", "L07", "L18", "L19", "L15", "L01", "L02", "L10", "L17", "L24"];
+var GRADES = [["again", "Again", "重来"], ["hard", "Hard", "模糊"], ["good", "Good", "会了"]];
+function isCard(q) { return q.type === "recall" || q.type === "outline"; }
+function inLecs(q, lecs) { var l = q.lecs || [q.lec]; for (var i = 0; i < l.length; i++) if (lecs.indexOf(l[i]) >= 0) return true; return false; }
 var BYID = {}; QS.forEach(function (q) { BYID[q.id] = q; });
 var LEC_IDS = LECS.map(function (l) { return l.id; });
 
 // ---------- storage ----------
-function defaults() { return { v: 1, cards: {}, flags: {}, days: {}, prefs: { types: ["term", "calc", "pic"], lecs: LEC_IDS.slice(), mode: "smart", size: "q10" } }; }
+function defaults() { return { v: 1, cards: {}, flags: {}, days: {}, prefs: { types: ["recall", "outline", "term", "pic"], lecs: EXAM_FOCUS.filter(function (id) { return LEC_IDS.indexOf(id) >= 0; }), mode: "smart", size: "q10" } }; }
 var store = load();
 function load() {
   var d = defaults();
@@ -57,7 +61,7 @@ function streak() {
 // ---------- selection ----------
 function pool() {
   var p = store.prefs;
-  return QS.filter(function (q) { return p.types.indexOf(q.type) >= 0 && p.lecs.indexOf(q.lec) >= 0; });
+  return QS.filter(function (q) { return p.types.indexOf(q.type) >= 0 && inLecs(q, p.lecs); });
 }
 function interleave(list) {
   var out = [], rest = list.slice();
@@ -113,10 +117,10 @@ function vHome() {
     return '<button class="chip wide' + (p.mode === m[0] ? " on" : "") + '" data-act="mode" data-v="' + m[0] + '">' + m[1] + " <span class=\"sub\" style=\"color:inherit\">" + m[2] + "</span></button>"; }).join("") + "</div>";
   h += '<h2>Question type 题型</h2><div class="chips">' + TYPES.map(function (t) {
     return '<button class="chip wide' + (p.types.indexOf(t[0]) >= 0 ? " on" : "") + '" data-act="type" data-v="' + t[0] + '">' + t[1] + " " + t[2] + "</button>"; }).join("") + "</div>";
-  h += '<h2>Lectures 讲座</h2><div class="quick"><button data-act="lecs" data-v="all">all</button><button data-act="lecs" data-v="none">none</button><button data-act="lecs" data-v="L01-L10">L01–L10</button><button data-act="lecs" data-v="L11-L25">L11–L25</button><button data-act="lecs" data-v="A">A1–A9</button></div><div class="grid">';
+  h += '<h2>Lectures 讲座</h2><div class="quick"><button class="focus" data-act="lecs" data-v="exam">Exam focus 考试重点</button><button data-act="lecs" data-v="all">all</button><button data-act="lecs" data-v="none">none</button><button data-act="lecs" data-v="L01-L10">L01–L10</button><button data-act="lecs" data-v="L11-L25">L11–L25</button><button data-act="lecs" data-v="A">A1–A9</button></div><div class="grid">';
   LEC_IDS.forEach(function (id) {
-    var qs = QS.filter(function (q) { return q.lec === id; }), m = qs.filter(function (q) { return mastered(q.id); }).length;
-    h += '<button class="chip' + (p.lecs.indexOf(id) >= 0 ? " on" : "") + (qs.length ? "" : " empty") + '" data-act="lec" data-v="' + id + '">' + id + "<small>" + m + "/" + qs.length + "</small></button>";
+    var qs = QS.filter(function (q) { return inLecs(q, [id]); }), m = qs.filter(function (q) { return mastered(q.id); }).length;
+    h += '<button class="chip' + (id === "SURVEY" ? " survey" : "") + (p.lecs.indexOf(id) >= 0 ? " on" : "") + (qs.length ? "" : " empty") + '" data-act="lec" data-v="' + id + '">' + (id === "SURVEY" ? "Method survey 方法清单" : id) + "<small>" + m + "/" + qs.length + "</small></button>";
   });
   return h + "</div>";
 }
@@ -125,17 +129,38 @@ function vHome() {
 function startSession(queue, label) {
   if (!queue.length) { toast(store.prefs.mode === "smart" ? "Nothing due or new here. Try Random." : "No matching questions."); return; }
   var sz = store.prefs.size;
-  S.sess = { queue: queue, i: 0, results: [], start: Date.now(), limit: label === "retry" ? 0 : (sz === "t5" ? 300000 : 0), answered: false, order: null, chosen: null, guess: false };
+  S.sess = { queue: queue, i: 0, results: [], start: Date.now(), limit: label === "retry" ? 0 : (sz === "t5" ? 300000 : 0), answered: false, shown: false, order: null, chosen: null, guess: false };
   prepare(); go("quiz");
 }
-function prepare() { var s = S.sess; s.order = shuffle([0, 1, 2, 3]); s.answered = false; s.chosen = null; s.guess = false; }
+function prepare() { var s = S.sess; s.order = shuffle([0, 1, 2, 3]); s.answered = false; s.shown = false; s.chosen = null; s.guess = false; }
 function vQuiz() {
   var s = S.sess, q = s.queue[s.i], last = s.i + 1 >= s.queue.length || (s.limit && Date.now() - s.start >= s.limit && s.answered);
   var h = '<div class="qhead"><button class="x" data-act="quit" aria-label="Quit">✕</button><div class="prog"><i style="width:' + pct(s.i + (s.answered ? 1 : 0), s.queue.length) + '%"></i></div><span class="sub">' + (s.i + 1) + "/" + s.queue.length + "</span></div>";
+  if (isCard(q)) return h + selfHTML(q, s.shown, true) + '<div class="footer">' + (s.shown ? '<div class="row grades">' + GRADES.map(function (g) {
+    return '<button class="btn g-' + g[0] + '" data-act="grade" data-v="' + g[0] + '">' + g[1] + " " + g[2] + "</button>"; }).join("") + "</div>" :
+    '<button class="btn" data-act="reveal">Show answer 看答案</button>') + "</div>";
   h += cardHTML(q, s.order, s.answered ? s.chosen : null, true);
   return h + '<div class="footer">' + (s.answered ? '<button class="btn" data-act="next">' + (last ? "Finish" : "Next") + "</button>" : '<button class="btn sec" data-act="skip">Skip · don\'t know</button>') + "</div>";
 }
+function selfHTML(q, shown, live) {
+  var o = q.type === "outline", h = '<div class="badges"><span class="badge">' + q.lec + " · " + esc(lecTitle(q.lec)) + '</span><span class="badge kind">' + q.type + "</span>" +
+    (o ? '<span class="badge lvl">' + q.points + "P · " + esc(q.pattern) + "</span>" : "") + "</div>";
+  h += '<div class="qtext">' + rich(q.q) + "</div>";
+  if (o) h += '<div class="task"><b>Task 任务:</b> ' + rich(q.task) + "</div>";
+  if (live) h += '<div class="tools"><button class="tog' + (store.flags[q.id] ? " on" : "") + '" data-act="flag" data-id="' + q.id + '">' + (store.flags[q.id] ? "⚑ Flagged" : "⚐ Flag") + "</button></div>";
+  if (!shown) return h + '<div class="sub think">Say or write your answer first, then reveal. 先自己说/写出来，再看答案。</div>';
+  h += '<div class="answer">';
+  if (o) {
+    h += '<ul class="key">' + q.key.map(function (k) { return '<li><span class="pt">' + k.p + "</span><span>" + rich(k.t) + "</span></li>"; }).join("") + "</ul>";
+    if (q.trap) h += '<div class="trap"><b>Trap 陷阱:</b> ' + rich(q.trap) + "</div>";
+    if (q.habit) h += '<div class="habit"><b>Habit 习惯:</b> ' + esc(q.habit) + "</div>";
+    if (q.zh) h += '<div class="zh">' + rich(q.zh) + "</div>";
+  } else h += '<div class="explain">' + rich(q.a) + "</div>";
+  if (q.src) h += '<div class="sub src">' + esc(q.src) + "</div>";
+  return h + "</div>";
+}
 function cardHTML(q, order, chosen, live) {
+  if (isCard(q)) return selfHTML(q, true, false);
   var done = chosen != null, h = '<div class="badges"><span class="badge">' + q.lec + " · " + esc(lecTitle(q.lec)) + '</span><span class="badge">' + q.type + '</span><span class="badge lvl">lvl ' + q.level + "</span></div>";
   h += '<div class="qtext">' + rich(q.q) + "</div>";
   order.forEach(function (ci) {
@@ -154,22 +179,41 @@ function cardHTML(q, order, chosen, live) {
   }
   return h;
 }
+// grade: "again" | "hard" | "good". Again = wrong, Good = right, Hard = stay in the box.
+function record(q, g, guess) {
+  var ok = g === "good", now = Date.now();
+  var c = store.cards[q.id] || { b: 0, d: 0, n: 0, w: 0, l: 1 };
+  c.n++; if (g === "again") c.w++;
+  if (g === "good") c.b = guess ? Math.min(c.b + 1, 2) : Math.min(c.b + 1, 4);
+  else if (g === "again") c.b = 0;
+  c.d = now + DAYS[c.b] * DAY;
+  if (g !== "hard") c.l = ok ? 1 : 0;
+  store.cards[q.id] = c;
+  var dk = dkey(), d = store.days[dk] || (store.days[dk] = { n: 0, c: 0 }); d.n++; if (ok) d.c++;
+  S.sess.results.push({ id: q.id, ok: ok, g: g });
+  save();
+}
 function answer(ci, skipped) {
   var s = S.sess, q = s.queue[s.i];
   if (s.answered) return;
-  var ok = !skipped && ci === q.answer, now = Date.now();
+  var ok = !skipped && ci === q.answer;
   s.answered = true; s.chosen = skipped ? -1 : ci;
-  var c = store.cards[q.id] || { b: 0, d: 0, n: 0, w: 0, l: 1 };
-  c.n++; if (!ok) c.w++;
-  var guess = s.guess && ok;
-  if (ok) c.b = guess ? Math.min(c.b + 1, 2) : Math.min(c.b + 1, 4); else c.b = 0;
-  c.d = now + DAYS[c.b] * DAY; c.l = ok ? 1 : 0;
-  store.cards[q.id] = c;
-  var dk = dkey(), d = store.days[dk] || (store.days[dk] = { n: 0, c: 0 }); d.n++; if (ok) d.c++;
-  s.results.push({ id: q.id, ok: ok });
-  save(); render();
+  record(q, ok ? "good" : "again", s.guess && ok);
+  render();
   var v = document.querySelector(".verdict");
   if (v && v.scrollIntoView) { try { v.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { v.scrollIntoView(); } }
+}
+function reveal() {
+  var s = S.sess; if (!s || s.shown) return;
+  s.shown = true; render();
+  var v = document.querySelector(".answer");
+  if (v && v.scrollIntoView) { try { v.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { v.scrollIntoView(); } }
+}
+function grade(g) {
+  var s = S.sess, q = s && s.queue[s.i]; if (!q || !isCard(q) || !s.shown) return;
+  record(q, g);
+  if (s.i + 1 >= s.queue.length || (s.limit && Date.now() - s.start >= s.limit)) go("summary");
+  else { s.i++; prepare(); go("quiz"); }
 }
 
 // ---------- summary / review ----------
@@ -177,7 +221,7 @@ function vSummary() {
   var r = S.sess.results, ok = r.filter(function (x) { return x.ok; }).length, bad = r.filter(function (x) { return !x.ok; });
   var h = '<div class="top"><h1>Session done 完成</h1></div><div class="card"><div class="big">' + ok + " / " + r.length + '</div>' + bar(ok, r.length) + '<div class="sub" style="text-align:center;margin-top:6px">' + pct(ok, r.length) + "% correct · " + Math.round((Date.now() - S.sess.start) / 1000) + " s</div></div>";
   if (bad.length) {
-    h += "<h2>Missed 错题 (tap to review)</h2>";
+    h += "<h2>Missed / shaky 错题与模糊题 (tap to review)</h2>";
     bad.forEach(function (x) { var q = BYID[x.id]; h += '<button class="item" data-act="review" data-id="' + q.id + '"><span class="sub">' + q.id + " · " + q.type + "</span><br>" + rich(q.q) + "</button>"; });
     h += '<div style="height:6px"></div><button class="btn" data-act="retry">Retry mistakes (' + bad.length + ")</button><div style=\"height:8px\"></div>";
   } else h += '<div class="card">No mistakes. 全对!</div>';
@@ -195,7 +239,7 @@ function vProgress() {
   h += "<h2>By type 按题型</h2><div class=\"card\">";
   TYPES.forEach(function (t) { var qs = QS.filter(function (q) { return q.type === t[0]; }), m = qs.filter(function (q) { return mastered(q.id); }).length; h += '<div class="pl"><span>' + t[1] + " " + t[2] + "</span><span>" + m + "/" + qs.length + "</span></div>" + bar(m, qs.length); });
   h += "</div><h2>By lecture 按讲座</h2><div class=\"card\">";
-  LECS.forEach(function (l) { var qs = QS.filter(function (q) { return q.lec === l.id; }); if (!qs.length) return; var m = qs.filter(function (q) { return mastered(q.id); }).length, sn = qs.filter(function (q) { return store.cards[q.id]; }).length; h += '<div class="pl"><span>' + l.id + " " + esc(l.title) + "</span><span>" + m + "/" + qs.length + (sn < qs.length ? " · " + sn + " seen" : "") + "</span></div>" + bar(m, qs.length); });
+  LECS.forEach(function (l) { var qs = QS.filter(function (q) { return inLecs(q, [l.id]); }); if (!qs.length) return; var m = qs.filter(function (q) { return mastered(q.id); }).length, sn = qs.filter(function (q) { return store.cards[q.id]; }).length; h += '<div class="pl"><span>' + l.id + " " + esc(l.title) + "</span><span>" + m + "/" + qs.length + (sn < qs.length ? " · " + sn + " seen" : "") + "</span></div>" + bar(m, qs.length); });
   h += "</div>";
   var fl = QS.filter(function (q) { return store.flags[q.id]; });
   h += "<h2>Flagged 收藏 (" + fl.length + ")</h2>";
@@ -218,10 +262,12 @@ document.addEventListener("click", function (e) {
     case "type": toggle(p.types, v); if (!p.types.length) p.types = [v]; save(); render(); break;
     case "lec": toggle(p.lecs, v); save(); render(); break;
     case "lecs":
-      p.lecs = v === "all" ? LEC_IDS.slice() : v === "none" ? [] : LEC_IDS.filter(function (id) { var n = parseInt(id.slice(1), 10); return v === "A" ? id[0] === "A" : v === "L01-L10" ? id[0] === "L" && n <= 10 : id[0] === "L" && n >= 11; });
+      p.lecs = v === "all" ? LEC_IDS.slice() : v === "none" ? [] : v === "exam" ? EXAM_FOCUS.filter(function (id) { return LEC_IDS.indexOf(id) >= 0; }) : LEC_IDS.filter(function (id) { var n = parseInt(id.slice(1), 10); return v === "A" ? id[0] === "A" : v === "L01-L10" ? id[0] === "L" && n <= 10 : id[0] === "L" && n >= 11; });
       save(); render(); break;
     case "start": var sz = p.size; startSession(buildQueue(sz === "q10" ? 10 : sz === "q20" ? 20 : 100)); break;
     case "pick": answer(parseInt(v, 10)); break;
+    case "reveal": reveal(); break;
+    case "grade": grade(v); break;
     case "skip": answer(-1, true); break;
     case "guess": if (s && !s.answered) { s.guess = !s.guess; render(); } break;
     case "flag": if (store.flags[el.dataset.id]) delete store.flags[el.dataset.id]; else store.flags[el.dataset.id] = 1; save(); render(); break;
@@ -254,5 +300,5 @@ render();
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 }
-window.__app = { rich: rich, buildQueue: buildQueue, store: function () { return store; } };
+window.__app = { rich: rich, isCard: isCard, buildQueue: buildQueue, store: function () { return store; } };
 })();

@@ -9,15 +9,20 @@ TITLES = {
  "L06": "Decision theory, QDA/LDA", "L07": "Trees, forests, CV", "L08": "Gaussian processes",
  "L09": "Logistic regression, GLM", "L10": "Multi-layer perceptrons",
  "L11": "Training NNs I", "L12": "SGD, Adam, backprop", "L13": "Uncertainty, calibration",
- "L14": "CNNs", "L15": "PINNs, neural operators", "L16": "Autoencoders, SSL",
+ "L14": "CNNs", "L15": "Representation learning, autoencoders", "L16": "Clustering",
  "L17": "GNNs", "L18": "Attention, transformers", "L19": "LLMs", "L20": "AI safety, interpretability",
  "L21": "Diffusion, score models", "L22": "Flows, flow matching", "L23": "Simulation-based inference",
- "L24": "Equivariant networks", "L25": "Molecular ML",
+ "L24": "Equivariant networks", "L25": "Molecular ML", "L26": "PINNs, neural operators",
+ "SURVEY": "Method survey 方法清单",
  "A1": "Linear algebra", "A2": "Vector & matrix calculus", "A3": "Probability",
  "A4": "Bayesian inference", "A5": "Gaussian distribution", "A6": "Optimization, convexity",
  "A7": "Information theory", "A8": "SDEs, symmetry groups", "A9": "Fourier, graphs",
 }
 TYPES = ("term", "calc", "pic")
+CARD_TYPES = ("recall", "outline")
+ALL_TYPES = CARD_TYPES + TYPES
+LEC_TAG = re.compile(r"^(L(0[1-9]|1\d|2[0-6])|SURVEY)$")
+HABITS = ("definition", "mechanism", "both-directions", "goal", "example", "precise")
 HDR = re.compile(r"^###\s+(\S+)\s*\|\s*(\w+)\s*\|\s*(\d+)\s*$")
 errors, warnings = [], []
 
@@ -25,6 +30,7 @@ def err(f, ln, msg): errors.append(f"{os.path.relpath(f, ROOT)}:{ln}: {msg}")
 def warn(f, ln, msg): warnings.append(f"{os.path.relpath(f, ROOT)}:{ln}: {msg}")
 
 def sort_key(stem):
+    if stem == "SURVEY": return (-1, 0)
     return (0 if stem[0] == "L" else 1, int(re.sub(r"\D", "", stem) or 0))
 
 def math_segments(text):
@@ -106,18 +112,91 @@ def parse_file(path, stem):
     if nums and nums != list(range(1, len(nums) + 1)): warn(path, 1, "ids are not a running sequence 001..N")
     return out
 
+def parse_cards(path, stem):
+    """recall.md / outline-*.md: self-graded cards (see FORMAT.md). Missing or empty file -> []."""
+    out = []
+    lines = open(path, encoding="utf-8").read().split("\n")
+    blocks, cur = [], None
+    for i, line in enumerate(lines, 1):
+        if line.startswith("### "):
+            cur = {"ln": i, "hdr": line, "lines": []}; blocks.append(cur)
+        elif cur is None:
+            if line.strip() and not line.startswith("#") and not line.lstrip().startswith("<!--"): err(path, i, "text before first card header")
+        else: cur["lines"].append((i, line))
+    for b in blocks:
+        ln = b["ln"]; parts = [x.strip() for x in b["hdr"][4:].split("|")]
+        qid = parts[0] if parts else ""
+        typ = parts[1] if len(parts) > 1 else ""
+        want = 3 if stem == "recall" else 5
+        if typ not in CARD_TYPES or len(parts) != (3 if typ == "recall" else 5):
+            err(path, ln, "bad header, expected '### R-<tag>-<id> | recall | <LEC>' or '### O-<SRC>-<part> | outline | <LEC>[,<LEC2>] | <n>P | <Pattern>'"); continue
+        if (typ == "recall") != (stem == "recall"): err(path, ln, f"{qid}: type {typ} not allowed in {stem}.md")
+        if not re.fullmatch(r"R-[A-Z0-9]+-[0-9a-f]{6}" if typ == "recall" else r"O-[A-Za-z0-9]+-[0-9]+[a-z]*", qid):
+            err(path, ln, f"bad id '{qid}'")
+        lecs = [x.strip() for x in parts[2].split(",")]
+        if not 1 <= len(lecs) <= 2 or not all(LEC_TAG.match(x) for x in lecs): err(path, ln, f"{qid}: lecture tag must be L01..L26 or SURVEY (max two, comma-separated), got '{parts[2]}'")
+        pts = pat = None
+        if typ == "outline":
+            mp = re.fullmatch(r"(\d+)P", parts[3])
+            if not mp: err(path, ln, f"{qid}: points must look like '6P'")
+            else: pts = int(mp.group(1))
+            pat = parts[4]
+        names = ("Q", "A", "SRC") if typ == "recall" else ("Q", "TASK", "KEY", "TRAP", "HABIT", "SRC", "ZH")
+        f = {k: [] for k in names}; seen_f = set(); field = None
+        for i, line in b["lines"]:
+            if not line.strip(): field = None if field != "KEY" else field; continue
+            mm = re.match(r"^([A-Z]+):\s?(.*)$", line)
+            if mm and mm.group(1) in names:
+                field = mm.group(1)
+                if field in seen_f: err(path, i, f"{qid}: duplicate {field}:")
+                seen_f.add(field)
+                if mm.group(2).strip(): f[field].append(mm.group(2))
+            elif field == "KEY":
+                if line.startswith("- "): f["KEY"].append(line[2:])
+                else: f["KEY"][-1:] = [(f["KEY"][-1] + " " + line.strip()) if f["KEY"] else line.strip()]
+            elif field: f[field].append(line)
+            else: err(path, i, f"{qid}: unexpected line '{line[:40]}'")
+        t = {k: " ".join(x.strip() for x in v).strip() for k, v in f.items() if k != "KEY"}
+        req = ("Q", "A", "SRC") if typ == "recall" else ("Q", "TASK", "SRC")
+        for k in req:
+            if not t[k]: err(path, ln, f"{qid}: missing/empty {k}:")
+        lim = {"Q": 300 if typ == "recall" else 500, "A": 700, "TASK": 200, "TRAP": 200, "ZH": 80}
+        for k, v in t.items():
+            if k in lim and len(v) > lim[k]: warn(path, ln, f"{qid}: {k} is {len(v)} chars (>{lim[k]})")
+            if "$$" in v: err(path, ln, f"{qid}: '$$' not allowed in {k}")
+            if v.count("$") % 2: err(path, ln, f"{qid}: unbalanced $ in {k}")
+        rec = {"id": qid, "lec": lecs[0], "lecs": lecs, "type": typ, "level": 0, "q": t["Q"], "src": t["SRC"], "_ln": ln, "_path": path}
+        if typ == "recall": rec["a"] = t["A"]
+        else:
+            key, tot = [], 0
+            for item in f["KEY"]:
+                mk = re.match(r"^(.*?)\s*\[(\d+)\]\s*$", item.strip())
+                if not mk: err(path, ln, f"{qid}: KEY bullet without [n] points: '{item[:50]}'"); continue
+                key.append({"t": mk.group(1), "p": int(mk.group(2))}); tot += int(mk.group(2))
+                if len(mk.group(1)) > 160: warn(path, ln, f"{qid}: KEY bullet {len(mk.group(1))} chars (>160)")
+                if mk.group(1).count("$") % 2: err(path, ln, f"{qid}: unbalanced $ in KEY")
+                if "$$" in mk.group(1): err(path, ln, f"{qid}: '$$' not allowed in KEY")
+            if not key: err(path, ln, f"{qid}: missing/empty KEY:")
+            if pts is not None and key and tot != pts: err(path, ln, f"{qid}: KEY points sum to {tot}, header says {pts}P")
+            if sum(len(k["t"]) for k in key) > 700: warn(path, ln, f"{qid}: KEY is {sum(len(k['t']) for k in key)} chars (>700)")
+            if t["HABIT"] and t["HABIT"] not in HABITS: err(path, ln, f"{qid}: HABIT must be one of {HABITS}")
+            rec.update({"task": t["TASK"], "key": key, "points": pts or tot, "pattern": pat, "trap": t["TRAP"], "habit": t["HABIT"], "zh": t["ZH"]})
+        out.append(rec)
+    return out
+
 def main():
     files = sorted(glob.glob(os.path.join(ROOT, "questions", "*.md")), key=lambda p: sort_key(os.path.basename(p)[:-3]))
     files = [p for p in files if not os.path.basename(p).startswith("_")]
     allq, seen, rows = [], {}, []
     for p in files:
         stem = os.path.basename(p)[:-3]
-        if stem not in TITLES: warn(p, 1, f"unknown lecture stem '{stem}'")
-        qs = parse_file(p, stem)
+        iscard = stem == "recall" or stem.startswith("outline-")
+        if stem not in TITLES and not iscard: warn(p, 1, f"unknown lecture stem '{stem}'")
+        qs = parse_cards(p, stem) if iscard else parse_file(p, stem)
         for x in qs:
             if x["id"] in seen: err(p, x["_ln"], f"duplicate id {x['id']} (also {seen[x['id']]})")
             seen[x["id"]] = os.path.relpath(p, ROOT)
-        if qs:
+        if qs and not iscard:
             cnt = {a: sum(1 for x in qs if x["answer"] == a) for a in range(4)}
             for a, n in cnt.items():
                 if n / len(qs) > 0.4 and len(qs) >= 5: warn(p, 1, f"answer letter {'ABCD'[a]} is {n}/{len(qs)} (>40%)")
@@ -125,7 +204,11 @@ def main():
     # katex
     segs = []
     for x in allq:
-        for label, t in [("Q", x["q"]), ("WHY", x["why"]), ("ZH", x["zh"])] + list(zip("ABCD", x["choices"])):
+        if x["type"] == "recall": fields = [("Q", x["q"]), ("A", x["a"])]
+        elif x["type"] == "outline":
+            fields = [("Q", x["q"]), ("TASK", x["task"]), ("TRAP", x["trap"]), ("ZH", x["zh"])] + [(f"K{i}", k["t"]) for i, k in enumerate(x["key"])]
+        else: fields = [("Q", x["q"]), ("WHY", x["why"]), ("ZH", x["zh"])] + list(zip("ABCD", x["choices"]))
+        for label, t in fields:
             if t.count("$") % 2 == 0:
                 for s in math_segments(t):
                     segs.append({"id": f"{x['id']}.{label}", "tex": s})
@@ -142,20 +225,20 @@ def main():
         except FileNotFoundError:
             errors.append("node not found; cannot validate KaTeX")
     # table
-    print(f"{'file':<6}{'total':>6}{'term':>6}{'calc':>6}{'pic':>6}")
-    tot = {"term": 0, "calc": 0, "pic": 0}
+    print(f"{'file':<18}{'total':>6}" + "".join(f"{t:>8}" for t in ALL_TYPES))
+    tot = {t: 0 for t in ALL_TYPES}
     for stem, qs in rows:
-        c = {t: sum(1 for x in qs if x["type"] == t) for t in TYPES}
-        for t in TYPES: tot[t] += c[t]
-        print(f"{stem:<6}{len(qs):>6}{c['term']:>6}{c['calc']:>6}{c['pic']:>6}")
-    print(f"{'TOTAL':<6}{len(allq):>6}{tot['term']:>6}{tot['calc']:>6}{tot['pic']:>6}")
+        c = {t: sum(1 for x in qs if x["type"] == t) for t in ALL_TYPES}
+        for t in ALL_TYPES: tot[t] += c[t]
+        print(f"{stem:<18}{len(qs):>6}" + "".join(f"{c[t]:>8}" for t in ALL_TYPES))
+    print(f"{'TOTAL':<18}{len(allq):>6}" + "".join(f"{tot[t]:>8}" for t in ALL_TYPES))
     for w in warnings: print("warning:", w)
     if errors:
         for e in errors: print("error:", e, file=sys.stderr)
         print(f"\n{len(errors)} error(s); data not written.", file=sys.stderr)
         sys.exit(1)
     for x in allq: x.pop("_ln"); x.pop("_path")
-    stems = {x["lec"] for x in allq}
+    stems = {t for x in allq for t in x.get("lecs", [x["lec"]])}
     lectures = [{"id": k, "title": v} for k, v in sorted(TITLES.items(), key=lambda kv: sort_key(kv[0]))]
     for s in sorted(stems - set(TITLES), key=sort_key): lectures.append({"id": s, "title": s})
     data = ("window.QUESTIONS = " + json.dumps(allq, ensure_ascii=False, indent=0) + ";\n"
