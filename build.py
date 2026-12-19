@@ -18,6 +18,9 @@ TITLES = {
  "A4": "Bayesian inference", "A5": "Gaussian distribution", "A6": "Optimization, convexity",
  "A7": "Information theory", "A8": "SDEs, symmetry groups", "A9": "Fourier, graphs",
 }
+# The lectures were renumbered on 2026-12-07; MCQ files keep their old stem (IDs = stored progress), but are labelled
+# with the current lecture: old L15 (PINNs) is now L26, old L16 (autoencoders, SSL) is now L15.
+FILE_LEC = {"L15": "L26", "L16": "L15"}
 TYPES = ("term", "calc", "pic")
 CARD_TYPES = ("recall", "outline")
 ALL_TYPES = CARD_TYPES + TYPES
@@ -105,7 +108,7 @@ def parse_file(path, stem):
         if len(set(ch)) < 4 and all(ch): err(path, ln, f"{qid}: duplicate choices")
         for c in ch:
             if re.search(r"\b(all|none) of the above\b|\bA and B\b", c, re.I): err(path, ln, f"{qid}: forbidden 'all/none of the above' style choice")
-        out.append({"id": qid, "lec": stem, "type": typ, "level": int(lvl) if lvl.isdigit() else 0,
+        out.append({"id": qid, "lec": FILE_LEC.get(stem, stem), "type": typ, "level": int(lvl) if lvl.isdigit() else 0,
                     "q": q, "choices": ch, "answer": ans if ans is not None else 0, "why": why, "zh": zh, "_ln": ln, "_path": path})
     # numbering
     nums = [int(x["id"].rsplit("-", 1)[1]) for x in out if re.search(r"-\d{3}$", x["id"])]
@@ -137,9 +140,9 @@ def parse_cards(path, stem):
         if not 1 <= len(lecs) <= 2 or not all(LEC_TAG.match(x) for x in lecs): err(path, ln, f"{qid}: lecture tag must be L01..L26 or SURVEY (max two, comma-separated), got '{parts[2]}'")
         pts = pat = None
         if typ == "outline":
-            mp = re.fullmatch(r"(\d+)P", parts[3])
-            if not mp: err(path, ln, f"{qid}: points must look like '6P'")
-            else: pts = int(mp.group(1))
+            mp = re.fullmatch(r"(\d+(?:\.5)?)P", parts[3])
+            if not mp: err(path, ln, f"{qid}: points must look like '6P' or '1.5P'")
+            else: pts = float(mp.group(1)); pts = int(pts) if pts.is_integer() else pts
             pat = parts[4]
         names = ("Q", "A", "SRC") if typ == "recall" else ("Q", "TASK", "KEY", "TRAP", "HABIT", "SRC", "ZH")
         f = {k: [] for k in names}; seen_f = set(); field = None
@@ -170,14 +173,15 @@ def parse_cards(path, stem):
         else:
             key, tot = [], 0
             for item in f["KEY"]:
-                mk = re.match(r"^(.*?)\s*\[(\d+)\]\s*$", item.strip())
+                mk = re.match(r"^(.*?)\s*\[(\d+(?:\.5)?)\]\s*$", item.strip())
                 if not mk: err(path, ln, f"{qid}: KEY bullet without [n] points: '{item[:50]}'"); continue
-                key.append({"t": mk.group(1), "p": int(mk.group(2))}); tot += int(mk.group(2))
+                pv = float(mk.group(2)); pv = int(pv) if pv.is_integer() else pv
+                key.append({"t": mk.group(1), "p": pv}); tot += pv
                 if len(mk.group(1)) > 160: warn(path, ln, f"{qid}: KEY bullet {len(mk.group(1))} chars (>160)")
                 if mk.group(1).count("$") % 2: err(path, ln, f"{qid}: unbalanced $ in KEY")
                 if "$$" in mk.group(1): err(path, ln, f"{qid}: '$$' not allowed in KEY")
             if not key: err(path, ln, f"{qid}: missing/empty KEY:")
-            if pts is not None and key and tot != pts: err(path, ln, f"{qid}: KEY points sum to {tot}, header says {pts}P")
+            if pts is not None and key and abs(tot - pts) > 1e-9: err(path, ln, f"{qid}: KEY points sum to {tot}, header says {pts}P")
             if sum(len(k["t"]) for k in key) > 700: warn(path, ln, f"{qid}: KEY is {sum(len(k['t']) for k in key)} chars (>700)")
             if t["HABIT"] and t["HABIT"] not in HABITS: err(path, ln, f"{qid}: HABIT must be one of {HABITS}")
             rec.update({"task": t["TASK"], "key": key, "points": pts or tot, "pattern": pat, "trap": t["TRAP"], "habit": t["HABIT"], "zh": t["ZH"]})

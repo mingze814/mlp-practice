@@ -7201,7 +7201,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-001",
-"lec": "L15",
+"lec": "L26",
 "type": "term",
 "level": 1,
 "q": "Which expression is the PDE-residual term of a PINN loss at collocation points $(x_r,t_r)$ for the heat equation $u_t=\\kappa u_{xx}$?",
@@ -7217,7 +7217,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-002",
-"lec": "L15",
+"lec": "L26",
 "type": "term",
 "level": 1,
 "q": "In a PINN, the derivative $u_{xx}$ appearing in the residual is computed by",
@@ -7233,7 +7233,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-003",
-"lec": "L15",
+"lec": "L26",
 "type": "term",
 "level": 2,
 "q": "In an FNO layer $v_{l+1}=\\varphi\\big(Wv_l+\\mathcal F^{-1}[R_\\phi(\\xi)\\,\\mathcal F[v_l](\\xi)]\\big)$ with $d$ channels, what is $R_\\phi(\\xi)$?",
@@ -7249,7 +7249,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-004",
-"lec": "L15",
+"lec": "L26",
 "type": "term",
 "level": 1,
 "q": "DeepONet writes $\\mathcal G(a)(y)=\\sum_{k=1}^pb_k\\,t_k(y)$. Which network sees which input?",
@@ -7265,7 +7265,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-005",
-"lec": "L15",
+"lec": "L26",
 "type": "term",
 "level": 2,
 "q": "Which ansatz satisfies the initial condition $u(x,0)=u_0(x)$ **exactly** for any network $\\mathrm{NN}_\\theta$?",
@@ -7281,7 +7281,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-006",
-"lec": "L15",
+"lec": "L26",
 "type": "calc",
 "level": 2,
 "q": "Heat equation, Fourier mode $\\xi=3$, $\\kappa=0.1$, time $T=2$. By what factor $e^{-\\kappa\\xi^2T}$ is this mode damped?",
@@ -7297,7 +7297,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-007",
-"lec": "L15",
+"lec": "L26",
 "type": "calc",
 "level": 2,
 "q": "The function $u(x,t)=e^{-8t}\\sin(2x)$ has zero residual $u_t-\\kappa u_{xx}$ for which $\\kappa$?",
@@ -7313,7 +7313,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-008",
-"lec": "L15",
+"lec": "L26",
 "type": "calc",
 "level": 3,
 "q": "Damped oscillator, inverse PINN. The residual term is $\\frac{w_r}{N_r}\\sum_rR_r^2$ with $R_r=m\\ddot x_\\theta+c\\dot x_\\theta+kx_\\theta$. At $N_r=3$ points $R=(0.5,-0.2,0.3)$, $\\dot x_\\theta=(1,2,-1)$, $w_r=1$. What is $\\partial\\mathcal L/\\partial c$ of this term?",
@@ -7329,7 +7329,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-009",
-"lec": "L15",
+"lec": "L26",
 "type": "calc",
 "level": 1,
 "q": "The data term is $\\frac1{N_d}\\sum_d(x_\\theta(t_d)-x^{\\text{obs}}_d)^2$. For $x_\\theta=(1.0,\\,0.3)$ and $x^{\\text{obs}}=(0.9,\\,0.5)$ it equals",
@@ -7345,7 +7345,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-010",
-"lec": "L15",
+"lec": "L26",
 "type": "calc",
 "level": 3,
 "q": "For the heat equation with $\\kappa=0.5$ and $T=1$, mode $\\xi$ is damped by $e^{-\\kappa\\xi^2T}$. What is the largest integer $\\xi$ whose factor is still $\\ge0.01$?",
@@ -7361,7 +7361,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-011",
-"lec": "L15",
+"lec": "L26",
 "type": "pic",
 "level": 1,
 "q": "A PINN for the heat equation uses a ReLU MLP $u_\\theta(x,t)$. What does autodiff give for $u_{xx}$ at the collocation points?",
@@ -7377,7 +7377,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-012",
-"lec": "L15",
+"lec": "L26",
 "type": "pic",
 "level": 2,
 "q": "You need the heat-equation solution at time $T$ for $10^4$ different initial profiles $u_0$ (same $\\kappa$). What is cheap per **new** profile after the set-up?",
@@ -7393,7 +7393,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-013",
-"lec": "L15",
+"lec": "L26",
 "type": "pic",
 "level": 2,
 "q": "The initial profile is a sharp step on a periodic domain. After time $T$ of the heat equation, which picture is right in Fourier space and in $x$-space?",
@@ -7409,7 +7409,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L15-014",
-"lec": "L15",
+"lec": "L26",
 "type": "pic",
 "level": 3,
 "q": "Heat equation on $(0,1)$ with $u(0,t)=u(1,t)=0$. By mistake the initial-condition term is dropped ($w_0=0$) and there is no data. What are the minimisers of the PINN loss?",
@@ -7425,7 +7425,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-001",
-"lec": "L16",
+"lec": "L15",
 "type": "term",
 "level": 1,
 "q": "An autoencoder has encoder $z=f_\\phi(x)\\in\\mathbb R^k$ and decoder $\\hat x=g_\\psi(z)\\in\\mathbb R^p$ with $k<p$. Which is its training objective?",
@@ -7441,7 +7441,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-002",
-"lec": "L16",
+"lec": "L15",
 "type": "term",
 "level": 2,
 "q": "Logits $s_+=z_i^Tz_i^+/\\tau$ and $s_j=z_i^Tz_j/\\tau$ (negatives $j\\ne i$). Which is the InfoNCE loss $\\ell_i$ of anchor $i$?",
@@ -7457,7 +7457,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-003",
-"lec": "L16",
+"lec": "L15",
 "type": "term",
 "level": 2,
 "q": "$X\\in\\mathbb R^{p\\times n}$ is centred with SVD $X=U\\Sigma V^T$. For the linear autoencoder $\\min_{D,E}\\lVert X-DEX\\rVert_F^2$ with bottleneck $k$, the optimal product $DE$ is",
@@ -7473,7 +7473,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-004",
-"lec": "L16",
+"lec": "L15",
 "type": "term",
 "level": 1,
 "q": "For InfoNCE with logits $s_j$ and softmax probabilities $p_j$ (candidate $+$ is the positive), $\\partial\\ell_i/\\partial s_j$ equals",
@@ -7489,7 +7489,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-005",
-"lec": "L16",
+"lec": "L15",
 "type": "term",
 "level": 2,
 "q": "Which transformation of all unit embeddings $z_i$ leaves every inner product $z_i^Tz_j$, and hence the cosine-similarity InfoNCE loss, unchanged?",
@@ -7505,7 +7505,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-006",
-"lec": "L16",
+"lec": "L15",
 "type": "calc",
 "level": 1,
 "q": "Centred $X$ has singular values $s=(6,3,2,1)$. A linear autoencoder with bottleneck $k=2$ reaches the minimal loss $\\lVert X-DEX\\rVert_F^2=$",
@@ -7521,7 +7521,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-007",
-"lec": "L16",
+"lec": "L15",
 "type": "calc",
 "level": 1,
 "q": "Singular values $s=(4,3,2,1)$. A rank-2 PCA/linear AE retains which fraction of the total $\\lVert X\\rVert_F^2$?",
@@ -7537,7 +7537,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-008",
-"lec": "L16",
+"lec": "L15",
 "type": "calc",
 "level": 2,
 "q": "InfoNCE with $\\tau=0.5$: the anchor has cosine similarity $1.0$ to its positive and $0$ to each of two negatives. What is $\\ell_i$ (natural log)?",
@@ -7553,7 +7553,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-009",
-"lec": "L16",
+"lec": "L15",
 "type": "calc",
 "level": 3,
 "q": "InfoNCE with $\\tau=0.5$, treating $z_i=(1,0)$ as a free vector (ignore normalisation). Positive $z^+=(1,0)$, negatives $(0,1)$ and $(0,-1)$. Using $\\partial\\ell_i/\\partial z_i=\\frac1\\tau\\big(\\sum_jp_jz_j-z^+\\big)^T$, what is the gradient?",
@@ -7569,7 +7569,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-010",
-"lec": "L16",
+"lec": "L15",
 "type": "calc",
 "level": 2,
 "q": "A linear AE with $k=2$ has $D=U_2A$, $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$. Which encoder $E$ gives the same reconstructions ($DE=U_2U_2^T$)?",
@@ -7585,7 +7585,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-011",
-"lec": "L16",
+"lec": "L15",
 "type": "pic",
 "level": 1,
 "q": "Embeddings live on the unit sphere. Which picture does minimising InfoNCE aim for?",
@@ -7601,7 +7601,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-012",
-"lec": "L16",
+"lec": "L15",
 "type": "pic",
 "level": 2,
 "q": "Points lie uniformly on a ring in 2-D, $x=(\\cos\\varphi,\\sin\\varphi)$, and the bottleneck is $k=1$. Which statement is right?",
@@ -7617,7 +7617,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-013",
-"lec": "L16",
+"lec": "L15",
 "type": "pic",
 "level": 2,
 "q": "You want contrastive embeddings of galaxy spectra to keep the redshift information. Which augmentation would erase exactly this information?",
@@ -7633,7 +7633,7 @@ window.QUESTIONS = [
 },
 {
 "id": "L16-014",
-"lec": "L16",
+"lec": "L15",
 "type": "pic",
 "level": 3,
 "q": "An AE is trained on background-only detector images and flags events with large $\\lVert x-\\hat x\\rVert^2$. Which anomaly is most likely **missed**?",
@@ -13140,6 +13140,1605 @@ window.QUESTIONS = [
 "trap": "Proposing sigmoid gates or noisy Top-$k$: still truncated, so unselected experts get no gradient.",
 "habit": "goal",
 "zh": "用稠密门控 $g_i=s_i$（去掉 Top-k）；代价是推理时所有专家都要算，慢 $N_r/K_r$ 倍。"
+},
+{
+"id": "O-F23-1a",
+"lec": "SURVEY",
+"lecs": [
+"SURVEY"
+],
+"type": "outline",
+"level": 0,
+"q": "Name techniques from the lecture for each task: classification (3), regression (3), density estimation (2), clustering (2), dimension reduction (3).",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_2020-02_ML_Hamprecht.md#1-examples-11-points",
+"task": "Name the methods for each of the five tasks; no explanations needed.",
+"key": [
+{
+"t": "classification, 3 of: QDA/LDA, trees/forests, logistic regression/softmax, k-NN, MLP/CNN",
+"p": 1.5
+},
+{
+"t": "regression, 3 of: OLS, ridge/lasso, GP regression, regression trees/forests, Nadaraya–Watson, NN",
+"p": 1.5
+},
+{
+"t": "density estimation, 2 of: histogram, KDE, Gaussian mixture (EM), flows, diffusion",
+"p": 1
+},
+{
+"t": "clustering, 2 of: k-means, mean shift, Gaussian mixture, multicut",
+"p": 1
+},
+{
+"t": "dimension reduction, 3 of: PCA, t-SNE, UMAP, autoencoder",
+"p": 1.5
+}
+],
+"points": 6.5,
+"pattern": "P13",
+"trap": "Giving a task (\"nonlinear regression\") or one method under two names; each correct method is worth only 0.5, so extras are wasted time.",
+"habit": "precise",
+"zh": "五类任务各举方法：分类、回归、密度估计、聚类、降维，每个方法 0.5 分"
+},
+{
+"id": "O-F23-1b",
+"lec": "SURVEY",
+"lecs": [
+"SURVEY"
+],
+"type": "outline",
+"level": 0,
+"q": "For classification, regression, density estimation, clustering and dimension reduction: is the task generally supervised or unsupervised?",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_2020-02_ML_Hamprecht.md#1-examples-11-points",
+"task": "Give the label for each of the five tasks.",
+"key": [
+{
+"t": "classification and regression: supervised (labels / targets given)",
+"p": 1
+},
+{
+"t": "density estimation, clustering, dimension reduction: unsupervised (only $x$)",
+"p": 1.5
+}
+],
+"points": 2.5,
+"pattern": "P13",
+"trap": "Calling clustering supervised because $k$ is chosen; LDA as projection is the one supervised exception to mention.",
+"habit": "precise",
+"zh": "分类回归有监督；密度估计、聚类、降维无监督"
+},
+{
+"id": "O-F23-2a",
+"lec": "L07",
+"lecs": [
+"L07"
+],
+"type": "outline",
+"level": 0,
+"q": "Ten points in the $X_1$–$X_2$ plane. Triangles: (1.2,3.5), (2.7,8.7), (4.9,3.5), (5.6,1.6), (8.7,7.7). Crosses: (1.2,1.4), (2.2,5.8), (2.4,6.9), (2.5,2.7), (7.3,3.5). Design an axis-aligned classification tree that fits all points perfectly; draw the splits and the tree.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points · exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points",
+"task": "Describe the sketch: the splits in order with thresholds, and the label of each leaf.",
+"key": [
+{
+"t": "every leaf is pure: e.g. $X_1<1.7$ then $X_2<2.5$; $X_1<2.6$; $X_1<6.5$; $X_1<8$",
+"p": 1.5
+},
+{
+"t": "thresholds in the middle of the gaps, never through a point, drawn in the figure",
+"p": 1
+},
+{
+"t": "tree diagram with the decision at each node and the class label at each leaf",
+"p": 0.5
+}
+],
+"points": 3,
+"pattern": "P1",
+"trap": "A threshold exactly through a data point, or a leaf that stays impure.",
+"habit": "precise",
+"zh": "按 X1 排序后在间隙里切，5 刀 6 叶，叶子全纯"
+},
+{
+"id": "O-F23-2bc",
+"lec": "L07",
+"lecs": [
+"L07"
+],
+"type": "outline",
+"level": 0,
+"q": "(b) At most how many regions can a decision tree with $k$ internal nodes induce? Does this change with the tree topology? (c) A decision DAG with one root has layers of 1, 2, 2 internal nodes (k=5), every node linked to both nodes of the next layer, then 4 leaves. At most how many regions? Many features available.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points",
+"task": "Give both numbers and the one-line argument for each.",
+"key": [
+{
+"t": "tree: each split adds exactly one region, so at most $k+1$ regions",
+"p": 1
+},
+{
+"t": "independent of topology: balanced or chain both have $k+1$ leaves",
+"p": 1
+},
+{
+"t": "DAG: a point follows one root-to-leaf path, so count paths: $2\\cdot2\\cdot2=8$ cells",
+"p": 1
+},
+{
+"t": "distinct features per node make all 8 non-empty: 8 > $k+1=6$",
+"p": 1
+}
+],
+"points": 4,
+"pattern": "P12",
+"trap": "Answering $2^k$ or $2k+1$ for the tree, or counting 4 leaves instead of 8 paths for the DAG.",
+"habit": "mechanism",
+"zh": "树 k+1 个区域与拓扑无关；DAG 按路径数 2·2·2=8"
+},
+{
+"id": "O-F23-2d",
+"lec": "L07",
+"lecs": [
+"L07"
+],
+"type": "outline",
+"level": 0,
+"q": "What added complication arises when training decision DAGs rather than decision trees?",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points",
+"task": "Say the complication in one or two sentences.",
+"key": [
+{
+"t": "a DAG node receives data from several parents, so nodes are coupled; the routing of branches is itself a discrete choice, no greedy top-down CART",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P10",
+"trap": "Saying DAGs are harder just because they are deeper.",
+"habit": "mechanism",
+"zh": "DAG 节点共享多个父节点的数据，不能贪心逐层独立优化，还要学连接"
+},
+{
+"id": "O-F23-3",
+"lec": "L09",
+"lecs": [
+"L09"
+],
+"type": "outline",
+"level": 0,
+"q": "The softmax is the entropy-regularized solution of a particular linear program. Write down this linear program.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#3-regularized-linear-programs-2-points",
+"task": "Write the LP (objective and constraints), and say what the entropy term does.",
+"key": [
+{
+"t": "objective: $\\max_z\\, s^Tz$ with scores $s\\in\\mathbb R^K$",
+"p": 1
+},
+{
+"t": "constraints: $z_k\\ge0$, $\\mathbf 1^Tz=1$ (simplex); the LP alone gives argmax, adding $\\frac1\\beta H(z)$ gives softmax",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P4",
+"trap": "Forgetting $\\mathbf 1^Tz=1$ or $z\\ge0$ (LP unbounded), or writing the entropy-regularized objective as the LP itself.",
+"habit": "both-directions",
+"zh": "max s^T z，约束 z≥0、Σz=1；加熵项得 softmax，不加得 argmax"
+},
+{
+"id": "O-F23-4ab",
+"lec": "L01",
+"lecs": [
+"L01"
+],
+"type": "outline",
+"level": 0,
+"q": "$X$ is $p\\times n$ (n samples), a few entries are NaN at random. (a) What does numpy.matmul(X, X.T) return? (b) Geometrically, what is the set of points compatible with a sample with one missing value, and with two? How is it oriented?",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Say the result of (a) and describe both sets in (b).",
+"key": [
+{
+"t": "(a) feature $j$ with one NaN makes row $j$ and column $j$ of the $p\\times p$ result NaN; with many NaNs practically all NaN",
+"p": 1
+},
+{
+"t": "(b) one missing value: a line parallel to that coordinate axis",
+"p": 1
+},
+{
+"t": "two missing values: a plane parallel to the coordinate plane of the two features, i.e. axis-aligned",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P5",
+"trap": "Saying only the one entry is NaN; or describing the set as a point or a general hyperplane.",
+"habit": "precise",
+"zh": "NaN 传播到整行整列；缺 1 个值是平行坐标轴的直线，缺 2 个是平行坐标面的平面"
+},
+{
+"id": "O-F23-4c",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "Imputation by the mean of other observations: should the mean for a NaN be taken along the row or the column of $X$ ($p$ features $\\times$ $n$ samples)? Argue and give the equation.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Say row or column, why, and write the formula.",
+"key": [
+{
+"t": "along the row: the other samples of the same feature; the column mixes different units and quantities",
+"p": 1
+},
+{
+"t": "$\\hat X_{ji}=\\frac1{n_j}\\sum_{k\\in O_j}X_{jk}$, mean over the observed entries of feature $j$",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P10",
+"trap": "Taking the column mean (average over different features).",
+"habit": "mechanism",
+"zh": "沿行（同一特征）取均值；列里是不同物理量"
+},
+{
+"id": "O-F23-4d",
+"lec": "L01",
+"lecs": [
+"L01"
+],
+"type": "outline",
+"level": 0,
+"q": "How would you estimate the scatter (covariance) matrix despite missing values, without imputation? Give precise formulae.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Write the estimators for the mean and for the entries of the matrix.",
+"key": [
+{
+"t": "feature mean over its observed entries: $\\hat\\mu_j=\\frac1{n_j}\\sum_{i\\in O_j}X_{ji}$",
+"p": 0.5
+},
+{
+"t": "pairwise: sum only over samples where both $j,l$ are observed, $i\\in O_{jl}$",
+"p": 1
+},
+{
+"t": "$\\hat S_{jl}=\\frac1{n_{jl}}\\sum_{i\\in O_{jl}}(X_{ji}-\\hat\\mu_j)(X_{li}-\\hat\\mu_l)$, normalised by the terms actually used",
+"p": 0.5
+}
+],
+"points": 2,
+"pattern": "P3",
+"trap": "Dividing by $n$ although only $n_{jl}$ terms were summed; note the result need not be positive semi-definite.",
+"habit": "precise",
+"zh": "成对删除：每个元素只用两特征都观测到的样本，除以实际项数"
+},
+{
+"id": "O-F23-4e",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Data are Gaussian with estimated $\\mu,\\Sigma$. How do you get the distribution of a missing value, (i) if it is the only missing value of its sample, (ii) if it is one of several missing values of that sample?",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Write the conditional Gaussian and say what to condition on in each case.",
+"key": [
+{
+"t": "$x_m|x_o\\sim\\mathcal N(\\mu_m+\\Sigma_{mo}\\Sigma_{oo}^{-1}(x_o-\\mu_o),\\ \\Sigma_{mm}-\\Sigma_{mo}\\Sigma_{oo}^{-1}\\Sigma_{om})$",
+"p": 0.5
+},
+{
+"t": "(i) condition on all other features; (ii) condition only on the observed ones, take the marginal entry of the conditional",
+"p": 0.5
+}
+],
+"points": 1,
+"pattern": "P4",
+"trap": "Conditioning on features that are themselves missing.",
+"habit": "both-directions",
+"zh": "高斯条件分布公式；只对已观测的特征取条件"
+},
+{
+"id": "O-F23-4f",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "Under which circumstances does imputation by linear regression differ substantially from mean imputation?",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Give the condition and the reason in one or two sentences.",
+"key": [
+{
+"t": "when features are correlated: observed ones move the prediction away from the mean; if uncorrelated it collapses to the feature mean",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P10",
+"trap": "Saying \"for large datasets\" or \"for noisy data\" without referring to correlation.",
+"habit": "both-directions",
+"zh": "特征相关时差别大；不相关时回归退化为均值"
+},
+{
+"id": "O-F23-4g",
+"lec": "L04",
+"lecs": [
+"L04",
+"L07"
+],
+"type": "outline",
+"level": 0,
+"q": "Describe how you would implement imputation by linear regression (i) with few missing values (many complete columns), (ii) with many missing values. On what data do you train and evaluate the linear models?",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Describe the training data and the evaluation protocol for both regimes.",
+"key": [
+{
+"t": "few missing: train on the complete columns, one regression per missingness pattern",
+"p": 0.5
+},
+{
+"t": "many missing: train on pairwise-available data per target feature, or iterate (start from mean imputation, re-regress)",
+"p": 0.5
+},
+{
+"t": "evaluate by hiding observed entries, imputing them, and comparing with the true values (cross-validation), mean imputation as baseline",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P11",
+"trap": "Evaluating on entries that were used for training (leakage).",
+"habit": "mechanism",
+"zh": "少缺失用完整样本训练；多缺失用成对可用数据或迭代；藏起已观测值来评估"
+},
+{
+"id": "O-F23-4h",
+"lec": "L01",
+"lecs": [
+"L01"
+],
+"type": "outline",
+"level": 0,
+"q": "For imputation, is standard or orthogonal linear regression (minimising squared shortest distances) more appropriate? Argue.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"task": "Choose one and give the reason tied to the loss.",
+"key": [
+{
+"t": "standard: we need $\\mathbb E[x_j|x_o]$, the best prediction of the missing coordinate, and OLS minimises squared error in exactly that coordinate",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P10",
+"trap": "Arguing that orthogonal is more symmetric or elegant; it has a steeper slope than the conditional mean and overshoots.",
+"habit": "goal",
+"zh": "选标准回归：目标是给定其余坐标预测缺失坐标，OLS 正好最小化这个误差"
+},
+{
+"id": "O-F23-5ab",
+"lec": "L18",
+"lecs": [
+"L18"
+],
+"type": "outline",
+"level": 0,
+"q": "Query, key, value matrices $Q,K,V$ are all $p\\times n$ (columns are tokens). (a) Give the vectorised formula for scaled dot-product self-attention. (b) Is the softmax normalised over rows or columns of its argument? Explain why.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#5-self-attention-4-points",
+"task": "Write the formula, name the normalised axis, and give the reason.",
+"key": [
+{
+"t": "$\\mathrm{Attn}=V\\,\\mathrm{softmax}(K^TQ/\\sqrt p)$, with the $1/\\sqrt p$ scaling",
+"p": 1
+},
+{
+"t": "softmax over each column: weights of query $i$ over all keys sum to 1",
+"p": 0.5
+},
+{
+"t": "reason: output $o_i=\\sum_jA_{ji}v_j$ must be a convex combination of the values",
+"p": 0.5
+}
+],
+"points": 2,
+"pattern": "P4",
+"trap": "Softmax over the wrong axis for the chosen layout; $K^TQ$ and $QK^T$ mixed up.",
+"habit": "mechanism",
+"zh": "V·softmax(KᵀQ/√p)，按列归一化：每个 query 对所有 key 的权重和为 1"
+},
+{
+"id": "O-F23-5c",
+"lec": "L18",
+"lecs": [
+"L18"
+],
+"type": "outline",
+"level": 0,
+"q": "Self-attention needs quadratic time and quadratic memory in the length $n$. Show how to compute it with quadratic time but only linear space.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#5-self-attention-4-points",
+"task": "Describe the procedure: what is looped over, what is kept, and the final formula.",
+"key": [
+{
+"t": "process one query at a time and never store the $n\\times n$ matrix",
+"p": 1
+},
+{
+"t": "stream over keys with a running max $m$, normaliser $\\ell$ and weighted sum $a$ (online softmax), then $o_i=a/\\ell$",
+"p": 0.5
+},
+{
+"t": "time $O(n^2p)$ as before, extra space $O(p)$ per query, so linear in $n$",
+"p": 0.5
+}
+],
+"points": 2,
+"pattern": "P11",
+"trap": "Storing the whole attention matrix in row chunks, or forgetting the running-max rescaling in the streaming version.",
+"habit": "mechanism",
+"zh": "逐个 query 在线 softmax，不存 n×n 矩阵；时间 n²，空间线性"
+},
+{
+"id": "O-F23-6",
+"lec": "L10",
+"lecs": [
+"L10"
+],
+"type": "outline",
+"level": 0,
+"q": "A network $z_{l+1}=a(W_lz_l+b_l)$ with twice-differentiable activation $a$ has scalar input and output. Conditions: (i) all $W_l\\ge0$; (ii) all $b_l\\ge0$; (iii) $a$ convex; (iv) $a$ non-decreasing. Which minimal subset guarantees an input-convex network? Justify, with counterexamples.",
+"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#6-input-convex-neural-networks-8-points",
+"task": "State the subset, the induction step with the chain rule, and one counterexample per needed condition.",
+"key": [
+{
+"t": "minimal set is (i), (iii), (iv); the sign of the biases (ii) is irrelevant",
+"p": 1
+},
+{
+"t": "induction over layers with $(a\\circ u)''=a''(u')^2+a'u''\\ge0$",
+"p": 3
+},
+{
+"t": "counterexamples: tanh breaks (iii); $a=t^2$ with a bias breaks (iv); $W=-1$ with softplus breaks (i)",
+"p": 3
+},
+{
+"t": "bias only translates the argument of $a$, which preserves convexity, so (ii) is not needed",
+"p": 1
+}
+],
+"points": 8,
+"pattern": "P2",
+"trap": "Naming (ii) as necessary, or dropping (iv) because \"convex $a$ is enough\": the term $a'u''$ has no sign without it.",
+"habit": "both-directions",
+"zh": "需要 W≥0、a 凸、a 单调不减；归纳 + 链式法则 a''u'²+a'u''；偏置无关"
+},
+{
+"id": "O-F25-1a",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Give the formula for the class posterior in generative classification, with features $x$ and class label $y$.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points",
+"task": "Write Bayes' formula and name every factor.",
+"key": [
+{
+"t": "$P(y=k|x)=\\frac{p(x|k)P(k)}{\\sum_jp(x|j)P(j)}$: likelihood times prior over the evidence",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P4",
+"trap": "Writing it without the denominator, or swapping $x$ and $y$.",
+"habit": "definition",
+"zh": "后验 = 类条件密度 × 先验 / 证据"
+},
+{
+"id": "O-F25-1bc",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Two classes have bell-shaped class-conditional densities $p(x|1)$ and $p(x|2)$ with priors. (b) Sketch the posteriors of the two classes. (c) Add a third, unnormalised, uniform class and sketch the posteriors of all three.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points",
+"task": "Describe both sketches: axes, shapes, crossing points and tail behaviour.",
+"key": [
+{
+"t": "(b) joint curves $p(x|k)P(k)$; posteriors are complementary sigmoids crossing at 0.5 where the joint curves are equal",
+"p": 1
+},
+{
+"t": "(b) in the tails they saturate at 0/1 even where there is no data",
+"p": 1
+},
+{
+"t": "(c) horizontal line at small constant height for the uniform class",
+"p": 1
+},
+{
+"t": "(c) in the tails the uniform class wins and tends to 1; classes 1, 2 fall back to 0; boundary 1/2 unchanged",
+"p": 1
+}
+],
+"points": 4,
+"pattern": "P1",
+"trap": "Drawing the uniform class as a bump, or leaving the tails of classes 1 and 2 at 1.",
+"habit": "mechanism",
+"zh": "两类后验是互补 sigmoid；加均匀类后尾部被均匀类吃掉"
+},
+{
+"id": "O-F25-1d",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "What is the purpose of adding an unnormalised uniform distribution as an extra class in generative classification of two classes?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points",
+"task": "Say what goes wrong without it and what the extra class gives you.",
+"key": [
+{
+"t": "with two classes the posteriors sum to 1, so a point far from all data is still assigned with confidence near 1 (overconfident)",
+"p": 1
+},
+{
+"t": "the uniform class has constant density, wins far away: outlier / reject / none-of-the-above class",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P8",
+"trap": "Answering \"to balance the classes\" or \"for more training data\".",
+"habit": "goal",
+"zh": "防止远离数据的点被过度自信地分到某一类；提供离群/拒绝类"
+},
+{
+"id": "O-F25-2a",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Give the multivariate Gaussian density with covariance $\\Sigma$ including its normalisation constant. How do you estimate mean and covariance from $N$ training samples?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points",
+"task": "Write the density and the two estimators.",
+"key": [
+{
+"t": "$\\mathcal N(x|\\mu,\\Sigma)=\\frac1{(2\\pi)^{p/2}|\\Sigma|^{1/2}}\\exp\\!\\big(-\\frac12(x-\\mu)^T\\Sigma^{-1}(x-\\mu)\\big)$",
+"p": 1
+},
+{
+"t": "$\\hat\\mu=\\frac1N\\sum_ix_i$, $\\hat\\Sigma=\\frac1N\\sum_i(x_i-\\hat\\mu)(x_i-\\hat\\mu)^T$ (or $N-1$)",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P4",
+"trap": "Forgetting the determinant in the normalisation, or using the true instead of the estimated mean.",
+"habit": "precise",
+"zh": "高斯密度含 (2π)^{-p/2}|Σ|^{-1/2}；样本均值与样本协方差"
+},
+{
+"id": "O-F25-2b",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Derive the decision boundary of QDA for two classes with Gaussian class models $\\mathcal N(\\mu_k,\\Sigma_k)$ and priors $P(k)$.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points",
+"task": "Say where you start, what you expand, and what the final boundary looks like.",
+"key": [
+{
+"t": "start from $P(1|x)=P(2|x)$, i.e. equal discriminants $\\delta_k=\\log p(x|k)+\\log P(k)$; the evidence cancels",
+"p": 1
+},
+{
+"t": "expand $(x-\\mu_k)^T\\Sigma_k^{-1}(x-\\mu_k)$ into quadratic, linear and constant terms",
+"p": 1
+},
+{
+"t": "result: $-\\frac12x^T(\\Sigma_1^{-1}-\\Sigma_2^{-1})x+(\\Sigma_1^{-1}\\mu_1-\\Sigma_2^{-1}\\mu_2)^Tx+c=0$ with $\\log|\\Sigma_k|$ and priors in $c$",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P3",
+"trap": "Dropping $\\log|\\Sigma_k|$ or the priors, or calling the boundary linear in general (it is a quadric).",
+"habit": "mechanism",
+"zh": "令两类判别函数相等，展开二次型；一般是二次曲面"
+},
+{
+"id": "O-F25-2cd",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "(c) To which form does the QDA boundary specialise when both classes share the covariance $\\Sigma$? (d) Give the boundary for equal priors and $\\Sigma_1=\\Sigma_2=\\mathbb 1$, describe it geometrically and justify it.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points",
+"task": "Name the form in (c); in (d) write the equation and describe the geometry with the reason.",
+"key": [
+{
+"t": "(c) quadratic term and log-determinants cancel: a hyperplane (LDA), normal $\\Sigma^{-1}(\\mu_1-\\mu_2)$",
+"p": 1
+},
+{
+"t": "(d) $(\\mu_1-\\mu_2)^T\\big(x-\\frac{\\mu_1+\\mu_2}2\\big)=0$",
+"p": 1
+},
+{
+"t": "geometry: perpendicular bisector of $\\mu_1\\mu_2$, because $\\|x-\\mu_1\\|=\\|x-\\mu_2\\|$: nearest-mean classifier",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P9",
+"trap": "Saying \"a line\" in $p>2$, or a boundary through the origin or through $\\mu_1$.",
+"habit": "mechanism",
+"zh": "同协方差退化为超平面(LDA)；单位协方差等先验是两均值的垂直平分面"
+},
+{
+"id": "O-F25-3ab",
+"lec": "L15",
+"lecs": [
+"L15"
+],
+"type": "outline",
+"level": 0,
+"q": "Data have dimension $p>2$. A linear autoencoder has a linear encoder layer with 2 neurons and a linear decoder layer with $p$ neurons. (a) Sketch the network for $p=4$ and describe it by one linear-algebra formula. (b) Where can you read off the directions of the two axes spanning the projection plane?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"task": "Describe the sketch and the formula, then say where the axes sit.",
+"key": [
+{
+"t": "sketch: 4 input nodes, 2 latent nodes, 4 output nodes, fully connected, no nonlinearity",
+"p": 1
+},
+{
+"t": "formula $\\hat x=D(Ex+b_E)+b_D$, so $\\hat X=DEX$ with $DE$ of rank at most 2",
+"p": 1
+},
+{
+"t": "the axes are the columns of the decoder matrix $D$: $\\hat x=z_1d_1+z_2d_2+b_D$",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P1",
+"trap": "Reading the axes off the encoder rows only; only the decoder columns are guaranteed to lie in the plane.",
+"habit": "precise",
+"zh": "4-2-4 全连接线性网络，x̂=D(Ex+b)；坐标轴在解码器矩阵的列"
+},
+{
+"id": "O-F25-3c",
+"lec": "L15",
+"lecs": [
+"L15"
+],
+"type": "outline",
+"level": 0,
+"q": "Standard autoencoders use the squared reconstruction error. Give its formula.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"task": "Write the loss for $n$ samples.",
+"key": [
+{
+"t": "$\\mathcal L=\\sum_{i=1}^n\\|x_i-\\hat x_i\\|_2^2=\\sum_i\\|x_i-D(Ex_i+b_E)-b_D\\|^2$",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P4",
+"trap": "Forgetting the sum over samples or the squared norm.",
+"habit": "precise",
+"zh": "平方重构误差 Σ‖x−x̂‖²"
+},
+{
+"id": "O-F25-3d",
+"lec": "L15",
+"lecs": [
+"L15",
+"L01"
+],
+"type": "outline",
+"level": 0,
+"q": "The linear 2-neuron autoencoder has been trained successfully with squared reconstruction loss. Are the axes spanning its projection plane necessarily identical to the PCA axes?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"task": "Answer yes or no, and say what is the same and what is not.",
+"key": [
+{
+"t": "no: the plane is the PCA plane (Eckart–Young), $DE=U_2U_2^T$",
+"p": 1
+},
+{
+"t": "but $(D,E)\\to(DA,A^{-1}E)$ for any invertible $A$ leaves the loss unchanged: the axes are any basis of that plane, not orthonormal or ordered by variance",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P2",
+"trap": "Answering \"yes, it learns PCA\" and forgetting the non-uniqueness of the basis.",
+"habit": "both-directions",
+"zh": "子空间与 PCA 相同，但基不唯一（可乘可逆矩阵 A）"
+},
+{
+"id": "O-F25-3e",
+"lec": "L02",
+"lecs": [
+"L02"
+],
+"type": "outline",
+"level": 0,
+"q": "The data contain outliers and you want to robustify the search for a good subspace with the autoencoder. Which loss would you use, and why?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"task": "Name a loss and give the influence argument.",
+"key": [
+{
+"t": "a loss that grows slower than quadratically: unsquared norm $\\sum\\|r_i\\|$, Huber, or a redescending (Cauchy/Tukey) potential",
+"p": 1
+},
+{
+"t": "reason: for the squared loss the influence of a sample is linear in its residual; here it is bounded or vanishing",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P11",
+"trap": "Only naming a loss with no argument about the influence of outliers.",
+"habit": "mechanism",
+"zh": "用增长慢于平方的损失（L1、Huber、Cauchy），因为影响函数有界或衰减"
+},
+{
+"id": "O-F25-4",
+"lec": "L15",
+"lecs": [
+"L15"
+],
+"type": "outline",
+"level": 0,
+"q": "A deep MLP autoencoder is trained with squared reconstruction error. The encoder is fixed; the decoder is trained from scratch. A set $S$ of training points all map to the same latent code $z$ and no other point does. Derive $D(E(x_i))$ for $i\\in S$ and interpret it geometrically.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#4-optimal-decoder-for-a-shared-code-2-points--sheet-7-exercise-4 · exams/EXAM_2024_25w-sheet07.md#2-understanding-decoders",
+"task": "Write the loss, the derivative step and the result with its meaning.",
+"key": [
+{
+"t": "all $i\\in S$ share one output $c=D(z)$; the loss part is $\\sum_{i\\in S}\\|x_i-c\\|^2$, gradient zero gives $c=\\frac1{|S|}\\sum_{j\\in S}x_j$",
+"p": 1
+},
+{
+"t": "geometry: centroid (conditional mean $\\mathbb E[x|E(x)=z]$) of the points sharing the code; off the data manifold, so reconstructions blur",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P3",
+"trap": "Claiming the decoder returns one of the points of $S$ rather than their mean.",
+"habit": "mechanism",
+"zh": "解码输出 = 共享同一编码的那些点的质心（条件均值），所以会模糊"
+},
+{
+"id": "O-F25-5a",
+"lec": "L05",
+"lecs": [
+"L05"
+],
+"type": "outline",
+"level": 0,
+"q": "Inverse problem $y=Mx+n$ with $x\\in\\mathbb R^P$, $M\\in\\mathbb R^{Q\\times P}$, $y\\in\\mathbb R^Q$. Differentiate $\\|y-Mx\\|_2^2+\\lambda\\|x\\|_2^2$ with respect to $x$ and derive the regularised estimator. Check the dimension of every factor.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points",
+"task": "Give the gradient, the estimator, the dimension check, and why it is well defined for $Q<P$.",
+"key": [
+{
+"t": "gradient $-2M^T(y-Mx)+2\\lambda x=0$",
+"p": 1
+},
+{
+"t": "$\\hat x=(M^TM+\\lambda\\mathbb 1_P)^{-1}M^Ty$",
+"p": 1
+},
+{
+"t": "dimensions: $M^TM$ is $P\\times P$, $M^Ty$ is $P\\times1$, so $\\hat x$ is $P\\times1$; unique even for $Q<P$ as $\\lambda>0$",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P3",
+"trap": "Writing $(MM^T+\\lambda)^{-1}M^T$ (wrong shape) or skipping the dimension check.",
+"habit": "mechanism",
+"zh": "令梯度为零得 (MᵀM+λI)⁻¹Mᵀy；λ>0 时 Q<P 也唯一"
+},
+{
+"id": "O-F25-5b",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "Given $Q$ equations and $P$ unknowns ($y=Mx$), how many equations $Q$ are needed for a unique solution?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points",
+"task": "Give the number and the rank argument.",
+"key": [
+{
+"t": "$Q\\ge P$ with $\\mathrm{rank}\\,M=P$ (full column rank); for $Q<P$ the null space has dimension at least $P-Q$ and $x+v$ fits equally well",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P5",
+"trap": "Saying $Q=P$ always suffices; the equations must be linearly independent.",
+"habit": "mechanism",
+"zh": "需要 Q≥P 且列满秩；否则零空间里任意加"
+},
+{
+"id": "O-F25-5c",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "MRI subsampling by factor $R$ overlays $R$ shifted copies of the image: $[Az]_i=\\sum_{r=0}^{R-1}z_{i+rP/R}$, $1\\le i\\le P/R$, $z\\in\\mathbb R^P$. Give an explicit expression for $A$.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points",
+"task": "Describe the block structure and shape of $A$, and say what its rank means.",
+"key": [
+{
+"t": "$A=[\\mathbb 1_{P/R}\\ \\cdots\\ \\mathbb 1_{P/R}]$: $R$ identity blocks side by side, shape $\\frac PR\\times P$",
+"p": 1
+},
+{
+"t": "entry $A_{ij}=1$ iff $j\\equiv i\\pmod{P/R}$; example $P=8,R=4$: $2\\times8$; rank $P/R<P$, so heavily under-determined",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P4",
+"trap": "Writing a diagonal or $P\\times P$ matrix.",
+"habit": "example",
+"zh": "A 是 R 个单位阵并排，形状 P/R×P；秩 P/R，欠定"
+},
+{
+"id": "O-F25-6ab",
+"lec": "L12",
+"lecs": [
+"L12"
+],
+"type": "outline",
+"level": 0,
+"q": "(a) Name two advantages of Adam over stochastic gradient descent. (b) Write the Adam equations and explain every symbol.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"task": "Give two advantages with mechanism, then the update equations with the role of each symbol.",
+"key": [
+{
+"t": "advantages: per-parameter adaptive step size from $\\sqrt{\\hat v}$; momentum averaging $m$ of noisy gradients",
+"p": 1
+},
+{
+"t": "$m_t=\\beta_1m_{t-1}+(1-\\beta_1)g_t$, $v_t=\\beta_2v_{t-1}+(1-\\beta_2)g_t\\odot g_t$",
+"p": 1
+},
+{
+"t": "bias correction $\\hat m=m/(1-\\beta_1^t)$, $\\hat v=v/(1-\\beta_2^t)$; $\\theta\\leftarrow\\theta-\\eta\\hat m/(\\sqrt{\\hat v}+\\epsilon)$, all elementwise",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P13",
+"trap": "Saying \"Adam converges faster\" without a mechanism, or \"no learning rate\".",
+"habit": "definition",
+"zh": "Adam：逐参数自适应步长+动量；m、v 滑动平均，偏差修正，逐元素更新"
+},
+{
+"id": "O-F25-6c",
+"lec": "L24",
+"lecs": [
+"L24"
+],
+"type": "outline",
+"level": 0,
+"q": "$E(\\bar r_1,\\dots,\\bar r_N)$ is the rotation-invariant potential energy of $N$ particles. Show how the gradient $\\nabla_{r_j}E$ transforms under $\\bar r_k'=R\\bar r_k$, $R^TR=\\mathbb 1$.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"task": "Write the invariance statement, the chain-rule step and the result.",
+"key": [
+{
+"t": "invariance $E(R\\bar r_1,\\dots,R\\bar r_N)=E(\\bar r_1,\\dots,\\bar r_N)$ for all rotations $R$",
+"p": 1
+},
+{
+"t": "chain rule gives $\\nabla_{r_j}E=R^T\\nabla_{r_j'}E'$, hence $\\nabla_{r_j'}E(\\bar r')=R\\,\\nabla_{r_j}E(\\bar r)$: the gradient rotates like a vector",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P3",
+"trap": "Using $R^T$ instead of $R$ in the result, or treating the energy as a vector (it is a scalar).",
+"habit": "mechanism",
+"zh": "E 旋转不变，链式法则得 ∇E(Rr)=R∇E(r)，梯度像向量一样转"
+},
+{
+"id": "O-F25-6d",
+"lec": "L12",
+"lecs": [
+"L12",
+"L24"
+],
+"type": "outline",
+"level": 0,
+"q": "Which operations in Adam break rotation equivariance of the step, and why?",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"task": "Name the offending operations and the reason, with one example.",
+"key": [
+{
+"t": "the elementwise operations $g\\odot g$, $\\sqrt{\\hat v}$ and the componentwise division break it; momentum and scalars are fine (linear in $g$)",
+"p": 1
+},
+{
+"t": "reason: a diagonal preconditioner in fixed axes does not commute with rotation (first step $-\\eta\\,\\mathrm{sign}(g)$: length $\\eta$ vs $\\sqrt2\\eta$ at 45°)",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P6",
+"trap": "Blaming momentum or the learning rate.",
+"habit": "mechanism",
+"zh": "逐元素平方、开方、除法破坏旋转等变（对角预条件依赖坐标轴）"
+},
+{
+"id": "O-F25-6e",
+"lec": "L12",
+"lecs": [
+"L12",
+"L24"
+],
+"type": "outline",
+"level": 0,
+"q": "Suggest and explain a rotation-equivariant adaptation of Adam for particle positions $r_j\\in\\mathbb R^3$.",
+"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"task": "Write the changed second-moment update and the argument for equivariance.",
+"key": [
+{
+"t": "replace the elementwise second moment by a scalar per particle: $v_{t,j}=\\beta_2v_{t-1,j}+(1-\\beta_2)\\|g_{t,j}\\|_2^2$",
+"p": 1
+},
+{
+"t": "step $\\eta\\,\\hat m_j/(\\sqrt{\\hat v_j}+\\epsilon)$: $\\|g\\|$ is rotation invariant, $\\hat m_j$ rotates like a vector, so the step is equivariant",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P11",
+"trap": "Normalising each component separately (still elementwise) or making the gradient invariant instead of the scaling.",
+"habit": "mechanism",
+"zh": "第二矩用旋转不变的标量 ‖g‖²，动量照常旋转，故步长等变"
+},
+{
+"id": "O-S09-1a",
+"lec": "L18",
+"lecs": [
+"L18",
+"L19"
+],
+"type": "outline",
+"level": 0,
+"q": "Multi-head latent attention compresses with $z_t=Cx_t$ ($l<p$) and decompresses with $\\hat k_t=D^Kz_t$, $\\hat v_t=D^Vz_t$. Why did DeepSeek not instead use $\\hat k_t=W^KDz_t$, $\\hat v_t=W^VDz_t$ with the usual projections $W^K,W^V$ and one decoder $D$?",
+"src": "exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention",
+"task": "Give two reasons.",
+"key": [
+{
+"t": "$W^KD$ is just one $p\\times l$ matrix: renaming $D^K=W^KD$ gives MLA again, so no extra expressiveness but more parameters and compute",
+"p": 1
+},
+{
+"t": "going through $\\hat x=Dz$ reconstructs the input, but only keys and values are needed; separate $D^K,D^V$ spend the $l$ dimensions where attention uses them",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P10",
+"trap": "Arguing that $W^KD$ is \"not invertible\" or \"needs $x_t$\".",
+"habit": "mechanism",
+"zh": "两个线性映射乘积还是一个线性映射，没有表达力增益；且重构 x 不是目标"
+},
+{
+"id": "O-S09-1b",
+"lec": "L18",
+"lecs": [
+"L18",
+"L15"
+],
+"type": "outline",
+"level": 0,
+"q": "What training-time objective would find $C,D$ in $z_t=Cx_t$, $\\hat x_t=Dz_t$ with minimal loss of information?",
+"src": "exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention",
+"task": "Write the objective and name the solution.",
+"key": [
+{
+"t": "$\\min_{C,D}\\sum_t\\|x_t-DCx_t\\|_2^2=\\|X-DCX\\|_F^2$: linear autoencoder, optimum is the PCA subspace",
+"p": 1
+}
+],
+"points": 1,
+"pattern": "P4",
+"trap": "Proposing a loss on $C$ alone or a cross-entropy loss.",
+"habit": "precise",
+"zh": "线性自编码器的平方重构误差，最优解是 PCA 子空间"
+},
+{
+"id": "O-S09-1c",
+"lec": "L18",
+"lecs": [
+"L18",
+"L15"
+],
+"type": "outline",
+"level": 0,
+"q": "Is there an advantage in linearly projecting the latent $z_t$ back to the original dimension $p$ (other than compatibility with Llama)? Does $\\hat k_t$ hold more information than $z_t$?",
+"src": "exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention",
+"task": "Answer yes or no, with the reason and the only real advantage.",
+"key": [
+{
+"t": "no: $\\hat k_t=D^Kz_t$ is a linear function of $z_t$, rank at most $l$, so no more information",
+"p": 1
+},
+{
+"t": "only advantage is bookkeeping (dimension of $q$); the same scores follow from projecting the query down, $(D^{KT}q)^Tz_t$",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P2",
+"trap": "\"More dimensions means more information\"; a linear lift cannot create information.",
+"habit": "both-directions",
+"zh": "不会：k̂ 是 z 的线性函数，信息不增加；唯一好处是维度对齐"
+},
+{
+"id": "O-S09-2bcd",
+"lec": "L12",
+"lecs": [
+"L12"
+],
+"type": "outline",
+"level": 0,
+"q": "In reverse-mode backpropagation on a computational graph: (b) give the adjoint at node $v_a$ with children $\\mathcal C(a)$; what message does a node send to its parents if it is (c) a sum $c+d$, (d) a product $c\\cdot d$?",
+"src": "exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"task": "Write the adjoint formula and the message of each node type.",
+"key": [
+{
+"t": "$\\bar v_a=\\sum_{b\\in\\mathcal C(a)}\\bar v_b\\,\\partial v_b/\\partial v_a$",
+"p": 1
+},
+{
+"t": "sum: sends $\\bar v_a$ unchanged to both parents",
+"p": 1
+},
+{
+"t": "product: sends $\\bar v_a\\cdot d$ to $c$ and $\\bar v_a\\cdot c$ to $d$ (the other factor)",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P4",
+"trap": "Summing over parents, splitting the adjoint in halves, or sending the node's own value in the product rule.",
+"habit": "precise",
+"zh": "伴随量=Σ子节点伴随×偏导；加法复制，乘法乘以另一个因子"
+},
+{
+"id": "O-S09-2g",
+"lec": "L19",
+"lecs": [
+"L19"
+],
+"type": "outline",
+"level": 0,
+"q": "Suggest a regularisation side loss favouring balanced average scores $\\bar s_i=\\frac1n\\sum_ts_{i,t}$ across a large corpus. Justify your choice.",
+"src": "exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"task": "Write the loss and say why it is minimal at balance.",
+"key": [
+{
+"t": "loss minimal at $\\bar s_i=1/N_r$: e.g. $\\alpha N_r\\sum_i\\bar s_i^2$ or KL to uniform $\\alpha\\sum_i\\bar s_i\\log\\bar s_i$",
+"p": 1
+},
+{
+"t": "justification: convex, unique minimum under $\\sum_i\\bar s_i=1$, differentiable; penalise the average, not each token, so routing stays sharp",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P11",
+"trap": "A per-token entropy bonus; it destroys specialisation.",
+"habit": "goal",
+"zh": "惩罚平均分数 s̄ 偏离均匀（Σs̄² 或 KL），不是逐 token 的熵"
+},
+{
+"id": "O-S09-2h",
+"lec": "L19",
+"lecs": [
+"L19"
+],
+"type": "outline",
+"level": 0,
+"q": "Suggest a regularisation side loss that balances the actual usage of experts across a large corpus under Top-$k$ routing, not just the scores.",
+"src": "exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"task": "Write the loss and explain how a gradient reaches the scores.",
+"key": [
+{
+"t": "$\\mathcal L=\\alpha\\sum_if_i\\bar s_i$ with load $f_i$ = fraction of tokens routed to expert $i$, normalised so that balance gives 1",
+"p": 1
+},
+{
+"t": "$f_i$ is a count of indicators, not differentiable: treat it as a weight; gradient flows through $\\bar s_i$ and pushes down scores of over-used experts",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P11",
+"trap": "Putting the non-differentiable count in the loss without saying how the gradient flows.",
+"habit": "mechanism",
+"zh": "损失 Σ f_i·s̄_i：f_i 是 Top-k 实际负载（不可导，当权重），梯度经 s̄_i 压低过载专家"
+},
+{
+"id": "O-F20-2b",
+"lec": "L07",
+"lecs": [
+"L07"
+],
+"type": "outline",
+"level": 0,
+"q": "Describe how a single tree is generalised to a random forest, and how the forest predicts the class of a test point in a two-class problem.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points",
+"task": "Describe the training recipe and the prediction rule.",
+"key": [
+{
+"t": "bootstrap sample (with replacement) for each of the $B$ trees",
+"p": 1
+},
+{
+"t": "grow a deep tree, at every split only a random subset of features is considered; this decorrelates the trees",
+"p": 1
+},
+{
+"t": "predict: drop $x$ down all trees and take the majority vote (or averaged leaf frequencies)",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P13",
+"trap": "Describing plain bagging and forgetting the random feature subset per split.",
+"habit": "mechanism",
+"zh": "自助采样 + 每次分裂随机特征子集 + 多数投票"
+},
+{
+"id": "O-F20-2c",
+"lec": "L07",
+"lecs": [
+"L07"
+],
+"type": "outline",
+"level": 0,
+"q": "Name two hyperparameters of the random forest and explain how cross-validation is used to choose them, i.e. how cross-validation works.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points",
+"task": "Name two and describe the full cross-validation procedure.",
+"key": [
+{
+"t": "two of: features per split $m$, max depth / min leaf size, number of trees $B$",
+"p": 1
+},
+{
+"t": "split training data into $K$ folds; for each setting train on $K-1$ folds, validate on the remaining one",
+"p": 1.5
+},
+{
+"t": "average the $K$ errors and choose the setting with the smallest",
+"p": 1
+},
+{
+"t": "retrain on all training data with it; keep a separate test set untouched",
+"p": 0.5
+}
+],
+"points": 4,
+"pattern": "P11",
+"trap": "Choosing hyperparameters on the test set, or not retraining after cross-validation.",
+"habit": "mechanism",
+"zh": "K 折：K−1 折训练、1 折验证，取平均误差最小的设置，再用全部训练数据重训"
+},
+{
+"id": "O-F20-3a",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Sketch the density of the Gaussian $\\mathcal N(\\mu,\\Sigma)$ with $\\mu=(-2,1)^T$ and $\\Sigma=\\begin{pmatrix}3&-1\\\\-1&1\\end{pmatrix}$.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
+"task": "Describe the contour sketch: centre, elongation, tilt.",
+"key": [
+{
+"t": "nested elliptical contours centred at $(-2,1)$",
+"p": 0.5
+},
+{
+"t": "wider in $X_1$ than in $X_2$ (variances 3 and 1)",
+"p": 0.5
+},
+{
+"t": "negative off-diagonal gives a negative tilt of the major axis (about 22° below the $X_1$ axis)",
+"p": 1
+}
+],
+"points": 2,
+"pattern": "P1",
+"trap": "A positive tilt (sign of off-diagonal ignored), or axes along the coordinate axes.",
+"habit": "precise",
+"zh": "以 (−2,1) 为中心的椭圆，X1 方向更宽，主轴向右下倾斜"
+},
+{
+"id": "O-F20-3bc",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "(b) Write the density of a $p$-dimensional multivariate normal (normalisation constant may be ignored). (c) Give the precise number of parameters to fit a two-class QDA in $p$ dimensions.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
+"task": "Write the exponent and count the parameters.",
+"key": [
+{
+"t": "$p(x)\\propto\\exp\\!\\big(-\\frac12(x-\\mu)^T\\Sigma^{-1}(x-\\mu)\\big)$",
+"p": 1
+},
+{
+"t": "means $2p$, two symmetric covariance matrices $2\\cdot\\frac{p(p+1)}2$, one class prior",
+"p": 1
+},
+{
+"t": "total $p^2+3p+1$ (or $p^2+3p$ with known priors; state the convention)",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P4",
+"trap": "Counting $p^2$ per covariance matrix instead of $p(p+1)/2$, or forgetting the prior.",
+"habit": "precise",
+"zh": "QDA 参数数 2p + p(p+1) + 1 = p²+3p+1"
+},
+{
+"id": "O-F20-3d",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Two-class QDA with identical isotropic covariance $\\sigma^2\\mathbb 1$ and equal priors. Derive the resulting classifier and describe its decision rule in words.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
+"task": "Say what cancels, write the linear rule and describe it in words.",
+"key": [
+{
+"t": "start from discriminants $\\delta_k=\\log p(x|k)+\\log\\pi_k$",
+"p": 1
+},
+{
+"t": "log-determinants and priors are equal and drop out: $\\delta_k=-\\|x-\\mu_k\\|^2/2\\sigma^2+$const",
+"p": 1
+},
+{
+"t": "decide class 1 iff $(\\mu_1-\\mu_2)^T\\big(x-\\frac{\\mu_1+\\mu_2}2\\big)>0$, as $\\|x\\|^2$ cancels",
+"p": 1
+},
+{
+"t": "in words: nearest-mean classifier, boundary is the perpendicular bisector hyperplane of the means",
+"p": 1
+}
+],
+"points": 4,
+"pattern": "P3",
+"trap": "Stopping at $\\delta_1=\\delta_2$ without simplifying, or calling the boundary quadratic.",
+"habit": "mechanism",
+"zh": "方差项与先验消掉，变成最近均值分类，边界是均值连线的垂直平分面"
+},
+{
+"id": "O-F20-4a",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "Model $y_n=\\beta^T\\mathbf x_n+\\varepsilon_n$ with i.i.d. errors of mean zero and variance $\\sigma^2$. State the objective and re-derive the estimator $\\hat\\beta$.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points",
+"task": "Write the objective, the gradient step and the estimator.",
+"key": [
+{
+"t": "objective: residual sum of squares $\\sum_n(y_n-\\beta^T\\mathbf x_n)^2=\\|\\mathbf y-X^T\\beta\\|^2$",
+"p": 0.5
+},
+{
+"t": "gradient $-2X(\\mathbf y-X^T\\beta)=0$ gives the normal equations $XX^T\\beta=X\\mathbf y$",
+"p": 1
+},
+{
+"t": "$\\hat\\beta=(XX^T)^{-1}X\\mathbf y$ (columns of $X$ are samples)",
+"p": 0.5
+}
+],
+"points": 2,
+"pattern": "P3",
+"trap": "Only quoting the formula; \"re-derive\" asks for the gradient step. State the layout of $X$.",
+"habit": "mechanism",
+"zh": "最小化 RSS，梯度为零得正规方程，β̂=(XXᵀ)⁻¹Xy"
+},
+{
+"id": "O-F20-4b",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "Now the errors are Gaussian, $\\varepsilon_n\\sim\\mathcal N(0,\\sigma^2)$. Give $p(y_n)$ and the joint $p(\\mathbf y)$ and show that maximising the log-likelihood is equivalent to the least-squares objective.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points",
+"task": "Write the distributions, the log-likelihood, and the equivalence argument.",
+"key": [
+{
+"t": "$p(y_n)=\\mathcal N(\\beta^T\\mathbf x_n,\\sigma^2)$",
+"p": 1
+},
+{
+"t": "independence: joint is the product, $\\mathbf y\\sim\\mathcal N(X^T\\beta,\\sigma^2I)$",
+"p": 1
+},
+{
+"t": "$\\log p=-\\frac N2\\log(2\\pi\\sigma^2)-\\frac1{2\\sigma^2}\\mathrm{RSS}$; the first term and $\\sigma^2>0$ do not depend on $\\beta$, so argmax = argmin RSS",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P4",
+"trap": "Forgetting to say why the constant and $\\sigma^2$ drop out of the argmax.",
+"habit": "mechanism",
+"zh": "高斯噪声下对数似然 = −RSS/2σ² + 常数，所以最大似然等价最小二乘"
+},
+{
+"id": "O-F20-4c",
+"lec": "L04",
+"lecs": [
+"L04"
+],
+"type": "outline",
+"level": 0,
+"q": "Errors are correlated: $\\boldsymbol\\varepsilon\\sim\\mathcal N(0,\\boldsymbol\\Sigma)$ with $N\\times N$ covariance $\\boldsymbol\\Sigma$. Derive the optimiser $\\hat\\beta$ by maximising the log of $p(\\mathbf y)$.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points",
+"task": "Write $p(\\mathbf y)$, the objective to minimise, the gradient and the estimator.",
+"key": [
+{
+"t": "$\\mathbf y\\sim\\mathcal N(X^T\\beta,\\boldsymbol\\Sigma)$ and its log-likelihood",
+"p": 1.5
+},
+{
+"t": "maximise = minimise $(\\mathbf y-X^T\\beta)^T\\boldsymbol\\Sigma^{-1}(\\mathbf y-X^T\\beta)$; $\\log|\\boldsymbol\\Sigma|$ does not depend on $\\beta$",
+"p": 1
+},
+{
+"t": "gradient $-2X\\boldsymbol\\Sigma^{-1}(\\mathbf y-X^T\\beta)=0$ gives $\\hat\\beta=(X\\boldsymbol\\Sigma^{-1}X^T)^{-1}X\\boldsymbol\\Sigma^{-1}\\mathbf y$",
+"p": 1.5
+}
+],
+"points": 4,
+"pattern": "P3",
+"trap": "Writing $\\boldsymbol\\Sigma$ instead of $\\boldsymbol\\Sigma^{-1}$ in the estimator. Checks: $\\boldsymbol\\Sigma=\\sigma^2I$ gives OLS, diagonal gives weighted least squares.",
+"habit": "mechanism",
+"zh": "广义最小二乘 β̂=(XΣ⁻¹Xᵀ)⁻¹XΣ⁻¹y；Σ=σ²I 退化为 OLS"
+},
+{
+"id": "O-F20-5a",
+"lec": "L08",
+"lecs": [
+"L08"
+],
+"type": "outline",
+"level": 0,
+"q": "True or false about Gaussian processes: (1) the features always follow a normal distribution; (2) each individual observation $y$ is normal; (3) the observations are jointly normal; (4) the covariance function is always Gaussian shaped.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#5-gaussian-processes-6-points",
+"task": "Say true or false for each of the four statements.",
+"key": [
+{
+"t": "(1) false: a GP is a distribution over functions, nothing is assumed about the inputs",
+"p": 0.5
+},
+{
+"t": "(2) true: every finite set of function values, in particular one, is Gaussian",
+"p": 0.5
+},
+{
+"t": "(3) true: that is the definition of a GP",
+"p": 0.5
+},
+{
+"t": "(4) false: any positive-definite kernel works (Matérn, periodic, linear, ...)",
+"p": 0.5
+}
+],
+"points": 2,
+"pattern": "P2",
+"trap": "Confusing \"Gaussian process\" with \"Gaussian kernel\" (4) or with Gaussian inputs (1).",
+"habit": "definition",
+"zh": "1 假、2 真、3 真、4 假（核不必是高斯形）"
+},
+{
+"id": "O-F20-5b",
+"lec": "L08",
+"lecs": [
+"L08"
+],
+"type": "outline",
+"level": 0,
+"q": "Fit a zero-mean GP with an RBF covariance (length scale about 0.7, prior variance 1) to three noise-free observations: $(1,0.8)$, $(1.5,-0.3)$, $(7,0.53)$. Draw several realisations, the conditional mean and variance, with a legend.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#5-gaussian-processes-6-points",
+"task": "Describe the sketch: axes, the mean curve, the variance band, the sample paths.",
+"key": [
+{
+"t": "conditional mean passes through the data and relaxes back to the prior mean 0 about two length scales away",
+"p": 1
+},
+{
+"t": "variance band is zero width at the observations and grows to the prior width in the gaps; it depends only on the $x$ locations",
+"p": 1
+},
+{
+"t": "realisations all pass through the data, smooth on length scale $\\ell$, look like prior draws far away",
+"p": 1
+},
+{
+"t": "legend: data, conditional mean, mean $\\pm2$ sd, samples",
+"p": 1
+}
+],
+"points": 4,
+"pattern": "P1",
+"trap": "A mean that stays at the data level far from the data, or a variance band of constant width.",
+"habit": "precise",
+"zh": "均值穿过数据并回到 0；方差在数据处为 0；样本平滑且穿过数据"
+},
+{
+"id": "O-F20-6",
+"lec": "L06",
+"lecs": [
+"L06"
+],
+"type": "outline",
+"level": 0,
+"q": "Prior prevalence of a disease is 1 %. A test has sensitivity 90 % ($P(+|D)=0.9$) and gives a positive result for 5 % of healthy people. Compute the posterior probability of disease given a positive test.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#6-probabilities-and-bayes-theorem-3-points",
+"task": "Write Bayes' formula with the evidence term and give the number.",
+"key": [
+{
+"t": "Bayes: $P(D|+)=\\frac{P(+|D)P(D)}{P(+|D)P(D)+P(+|\\bar D)P(\\bar D)}$",
+"p": 1
+},
+{
+"t": "evidence by total probability: $0.9\\cdot0.01+0.05\\cdot0.99=0.0585$",
+"p": 1
+},
+{
+"t": "$P(D|+)=0.009/0.0585=2/13\\approx0.15$",
+"p": 1
+}
+],
+"points": 3,
+"pattern": "P4",
+"trap": "Answering 0.9, i.e. confusing $P(+|D)$ with $P(D|+)$; base rate matters.",
+"habit": "precise",
+"zh": "后验 = 0.009/0.0585 ≈ 0.15，别把似然当后验"
+},
+{
+"id": "O-F20-7a",
+"lec": "L14",
+"lecs": [
+"L14"
+],
+"type": "outline",
+"level": 0,
+"q": "VGG16 with $3\\times3$ filters, bias terms included. Parameters mapping (1) the RGB input to layer 1 (64 channels), (2) layer 1 to layer 2 (64 to 64 channels), (3) layer 9 to layer 10 (512 to 512 channels), (4) layer 14 to layer 15 (dense $4096\\to4096$).",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#7-neural-networks-8-points",
+"task": "State the counting formulas and the four numbers.",
+"key": [
+{
+"t": "conv $3\\times3$: $C_{out}(9C_{in}+1)$; dense: $m(n+1)$; independent of image size",
+"p": 1
+},
+{
+"t": "(1) $64(27+1)=1792$; (2) $64(576+1)=36\\,928$",
+"p": 1.5
+},
+{
+"t": "(3) $512(4608+1)=2\\,359\\,808$; (4) $4096\\cdot4096+4096=16\\,781\\,312$",
+"p": 1.5
+}
+],
+"points": 4,
+"pattern": "P5",
+"trap": "Forgetting biases or the input channels, or using the spatial size in a conv count.",
+"habit": "precise",
+"zh": "卷积参数 C_out(9C_in+1)，全连接 m(n+1)，与图像大小无关"
+},
+{
+"id": "O-F20-7b",
+"lec": "L10",
+"lecs": [
+"L10",
+"L09"
+],
+"type": "outline",
+"level": 0,
+"q": "$f(x,y,z)\\in\\{0,1\\}$ for binary inputs equals 1 iff exactly one input is 1. Design a multilayer perceptron with step activation ($\\mathrm{step}(t)=1$ for $t>0$) representing $f$.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#7-neural-networks-8-points",
+"task": "Say why one unit is not enough, then give weights and biases of the hidden and output units.",
+"key": [
+{
+"t": "one unit cannot do it: $f$ is not monotone in $s=x+y+z$ (not linearly separable), so a hidden layer is needed",
+"p": 1
+},
+{
+"t": "hidden units $h_1=\\mathrm{step}(s-0.5)$ (\"at least one\"), $h_2=\\mathrm{step}(s-1.5)$ (\"at least two\")",
+"p": 2
+},
+{
+"t": "output $\\mathrm{step}(h_1-h_2-0.5)$; verify with a table over $s=0,1,2,3$",
+"p": 1
+}
+],
+"points": 4,
+"pattern": "P11",
+"trap": "A single perceptron, or thresholds at integers with $\\mathrm{step}(0)=0$ (e.g. $\\mathrm{step}(s-1)$ misses $s=1$).",
+"habit": "mechanism",
+"zh": "隐层两个阶跃单元数\"至少1个/至少2个\"，输出 h1−h2−0.5"
+},
+{
+"id": "O-F20-9",
+"lec": "L16",
+"lecs": [
+"L16",
+"L02"
+],
+"type": "outline",
+"level": 0,
+"q": "1-D data: 100 points at $x=0$, 100 points at $x=1$, plus one outlier $o\\ge0$. For $k$-means with $k=2$ give the optimal centres as a function of $o$.",
+"src": "exams/EXAM_2020-02_ML_Hamprecht.md#9-k-means--6-points",
+"task": "Say when the outlier joins which stack, when it gets its own centre, and the switch point.",
+"key": [
+{
+"t": "qualitative: outlier joins the nearer stack; $o<\\frac12$: centres $(\\frac o{101},1)$; $\\frac12<o<o^*$: $(0,\\frac{100+o}{101})$",
+"p": 2
+},
+{
+"t": "large $o$: outlier joins stack at 1, cost $\\frac{100}{101}(o-1)^2$, versus own cluster with stacks merged, cost $200\\cdot\\frac14=50$",
+"p": 1.5
+},
+{
+"t": "switch at $o^*=1+\\sqrt{50.5}\\approx8.1$; beyond it centres $(\\frac12,o)$",
+"p": 1.5
+},
+{
+"t": "the jump at $o^*$: one outlier steals a centre and merges the stacks; squared loss is not robust, Lloyd can stay stuck",
+"p": 1
+}
+],
+"points": 6,
+"pattern": "P8",
+"trap": "Answering with the Lloyd fixed point $(0,\\frac{100+o}{101})$ for all $o$.",
+"habit": "mechanism",
+"zh": "离群点先并入近的堆；o>1+√50.5≈8.1 时独占一个中心，两堆合并"
 },
 {
 "id": "A1-001",
