@@ -273,7 +273,7 @@ KEY:
 - Router (softmax with centroids $e_i$, Top-$K_r$) fed by $u_t$ produces the gates; one sum node gives $h_t'$, boxes labelled [1]
 TRAP: Drawing the gate as an input to the FFN instead of a product at its output, or forgetting the residual.
 HABIT: precise
-SRC: exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation
+SRC: exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation
 ZH: 画：残差、共享专家直接相加、路由器给出门控，路由专家输出乘门控再求和。
 
 ### O-T09-2b | outline | L19,L12 | 3P | P2
@@ -285,7 +285,7 @@ KEY:
 - Non-selected $e_j$: yes, via softmax normaliser ($\partial s_i/\partial e_j=-s_is_ju_t$), not via the selection (Top-$k$ is piecewise constant) [1]
 TRAP: "Non-selected centroids get no gradient", or "all experts get gradient because of the softmax": the product with $g=0$ blocks it.
 HABIT: mechanism
-SRC: exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation
+SRC: exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation
 ZH: 共享专家全有梯度；未选路由专家无；未选专家的质心因 softmax 分母仍有梯度。
 
 ### O-T09-2c | outline | L19,L12 | 2P | P11
@@ -296,5 +296,5 @@ KEY:
 - Cost: all $N_r$ routed experts are evaluated per token, FLOPs and weight loads up by $N_r/K_r$; sparsity, the point of MoE, is lost [1]
 TRAP: Proposing sigmoid gates or noisy Top-$k$: still truncated, so unselected experts get no gradient.
 HABIT: goal
-SRC: exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation
+SRC: exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation
 ZH: 用稠密门控 $g_i=s_i$（去掉 Top-k）；代价是推理时所有专家都要算，慢 $N_r/K_r$ 倍。

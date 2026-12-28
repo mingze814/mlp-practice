@@ -87,7 +87,7 @@ KEY:
 - grading point 2 [4]
 TRAP: most common wrong answer and why (≤ 200 chars, optional)
 HABIT: definition | mechanism | both-directions | goal | example | precise   (optional)
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#anchor
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#anchor
 ZH: 中文一句要点 (≤ 80 chars, optional)
 ```
 Header: `### O-<SRC>-<part> | outline | <LEC>[,<LEC2>] | <points>P | <Pattern>`. The `[n]` points of the KEY bullets must sum to the header points

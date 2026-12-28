@@ -11,7 +11,7 @@ KEY:
 - dimension reduction, 3 of: PCA, t-SNE, UMAP, autoencoder [1.5]
 TRAP: Giving a task ("nonlinear regression") or one method under two names; each correct method is worth only 0.5, so extras are wasted time.
 HABIT: precise
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_2020-02_ML_Hamprecht.md#1-examples-11-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_19-20w_ML_Hamprecht.md#1-examples-11-points
 ZH: 五类任务各举方法：分类、回归、密度估计、聚类、降维，每个方法 0.5 分
 
 ### O-F23-1b | outline | SURVEY | 2.5P | P13
@@ -22,7 +22,7 @@ KEY:
 - density estimation, clustering, dimension reduction: unsupervised (only $x$) [1.5]
 TRAP: Calling clustering supervised because $k$ is chosen; LDA as projection is the one supervised exception to mention.
 HABIT: precise
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_2020-02_ML_Hamprecht.md#1-examples-11-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_19-20w_ML_Hamprecht.md#1-examples-11-points
 ZH: 分类回归有监督；密度估计、聚类、降维无监督
 
 ### O-F23-2a | outline | L07 | 3P | P1
@@ -34,7 +34,7 @@ KEY:
 - tree diagram with the decision at each node and the class label at each leaf [0.5]
 TRAP: A threshold exactly through a data point, or a leaf that stays impure.
 HABIT: precise
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points · exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#2-decision-trees-8-points · exams/EXAM_19-20w_ML_Hamprecht.md#2-trees-10-points
 ZH: 按 X1 排序后在间隙里切，5 刀 6 叶，叶子全纯
 
 ### O-F23-2bc | outline | L07 | 4P | P12
@@ -47,7 +47,7 @@ KEY:
 - distinct features per node make all 8 non-empty: 8 > $k+1=6$ [1]
 TRAP: Answering $2^k$ or $2k+1$ for the tree, or counting 4 leaves instead of 8 paths for the DAG.
 HABIT: mechanism
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#2-decision-trees-8-points
 ZH: 树 k+1 个区域与拓扑无关；DAG 按路径数 2·2·2=8
 
 ### O-F23-2d | outline | L07 | 1P | P10
@@ -57,7 +57,7 @@ KEY:
 - a DAG node receives data from several parents, so nodes are coupled; the routing of branches is itself a discrete choice, no greedy top-down CART [1]
 TRAP: Saying DAGs are harder just because they are deeper.
 HABIT: mechanism
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#2-decision-trees-8-points
 ZH: DAG 节点共享多个父节点的数据，不能贪心逐层独立优化，还要学连接
 
 ### O-F23-3 | outline | L09 | 2P | P4
@@ -68,7 +68,7 @@ KEY:
 - constraints: $z_k\ge0$, $\mathbf 1^Tz=1$ (simplex); the LP alone gives argmax, adding $\frac1\beta H(z)$ gives softmax [1]
 TRAP: Forgetting $\mathbf 1^Tz=1$ or $z\ge0$ (LP unbounded), or writing the entropy-regularized objective as the LP itself.
 HABIT: both-directions
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#3-regularized-linear-programs-2-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#3-regularized-linear-programs-2-points
 ZH: max s^T z，约束 z≥0、Σz=1；加熵项得 softmax，不加得 argmax
 
 ### O-F23-4ab | outline | L01 | 3P | P5
@@ -80,7 +80,7 @@ KEY:
 - two missing values: a plane parallel to the coordinate plane of the two features, i.e. axis-aligned [1]
 TRAP: Saying only the one entry is NaN; or describing the set as a point or a general hyperplane.
 HABIT: precise
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: NaN 传播到整行整列；缺 1 个值是平行坐标轴的直线，缺 2 个是平行坐标面的平面
 
 ### O-F23-4c | outline | L04 | 2P | P10
@@ -91,7 +91,7 @@ KEY:
 - $\hat X_{ji}=\frac1{n_j}\sum_{k\in O_j}X_{jk}$, mean over the observed entries of feature $j$ [1]
 TRAP: Taking the column mean (average over different features).
 HABIT: mechanism
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: 沿行（同一特征）取均值；列里是不同物理量
 
 ### O-F23-4d | outline | L01 | 2P | P3
@@ -103,7 +103,7 @@ KEY:
 - $\hat S_{jl}=\frac1{n_{jl}}\sum_{i\in O_{jl}}(X_{ji}-\hat\mu_j)(X_{li}-\hat\mu_l)$, normalised by the terms actually used [0.5]
 TRAP: Dividing by $n$ although only $n_{jl}$ terms were summed; note the result need not be positive semi-definite.
 HABIT: precise
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: 成对删除：每个元素只用两特征都观测到的样本，除以实际项数
 
 ### O-F23-4e | outline | L06 | 1P | P4
@@ -114,7 +114,7 @@ KEY:
 - (i) condition on all other features; (ii) condition only on the observed ones, take the marginal entry of the conditional [0.5]
 TRAP: Conditioning on features that are themselves missing.
 HABIT: both-directions
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: 高斯条件分布公式；只对已观测的特征取条件
 
 ### O-F23-4f | outline | L04 | 1P | P10
@@ -124,7 +124,7 @@ KEY:
 - when features are correlated: observed ones move the prediction away from the mean; if uncorrelated it collapses to the feature mean [1]
 TRAP: Saying "for large datasets" or "for noisy data" without referring to correlation.
 HABIT: both-directions
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: 特征相关时差别大；不相关时回归退化为均值
 
 ### O-F23-4g | outline | L04, L07 | 2P | P11
@@ -136,7 +136,7 @@ KEY:
 - evaluate by hiding observed entries, imputing them, and comparing with the true values (cross-validation), mean imputation as baseline [1]
 TRAP: Evaluating on entries that were used for training (leakage).
 HABIT: mechanism
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: 少缺失用完整样本训练；多缺失用成对可用数据或迭代；藏起已观测值来评估
 
 ### O-F23-4h | outline | L01 | 1P | P10
@@ -146,7 +146,7 @@ KEY:
 - standard: we need $\mathbb E[x_j|x_o]$, the best prediction of the missing coordinate, and OLS minimises squared error in exactly that coordinate [1]
 TRAP: Arguing that orthogonal is more symmetric or elegant; it has a steeper slope than the conditional mean and overshoots.
 HABIT: goal
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points
 ZH: 选标准回归：目标是给定其余坐标预测缺失坐标，OLS 正好最小化这个误差
 
 ### O-F23-5ab | outline | L18 | 2P | P4
@@ -158,7 +158,7 @@ KEY:
 - reason: output $o_i=\sum_jA_{ji}v_j$ must be a convex combination of the values [0.5]
 TRAP: Softmax over the wrong axis for the chosen layout; $K^TQ$ and $QK^T$ mixed up.
 HABIT: mechanism
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#5-self-attention-4-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#5-self-attention-4-points
 ZH: V·softmax(KᵀQ/√p)，按列归一化：每个 query 对所有 key 的权重和为 1
 
 ### O-F23-5c | outline | L18 | 2P | P11
@@ -170,7 +170,7 @@ KEY:
 - time $O(n^2p)$ as before, extra space $O(p)$ per query, so linear in $n$ [0.5]
 TRAP: Storing the whole attention matrix in row chunks, or forgetting the running-max rescaling in the streaming version.
 HABIT: mechanism
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#5-self-attention-4-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#5-self-attention-4-points
 ZH: 逐个 query 在线 softmax，不存 n×n 矩阵；时间 n²，空间线性
 
 ### O-F23-6 | outline | L10 | 8P | P2
@@ -183,7 +183,7 @@ KEY:
 - bias only translates the argument of $a$, which preserves convexity, so (ii) is not needed [1]
 TRAP: Naming (ii) as necessary, or dropping (iv) because "convex $a$ is enough": the term $a'u''$ has no sign without it.
 HABIT: both-directions
-SRC: exams/EXAM_2023-02_MLPh_Hamprecht.md#6-input-convex-neural-networks-8-points
+SRC: exams/EXAM_22-23w_MLPh_Hamprecht.md#6-input-convex-neural-networks-8-points
 ZH: 需要 W≥0、a 凸、a 单调不减；归纳 + 链式法则 a''u'²+a'u''；偏置无关
 
 ### O-F25-1a | outline | L06 | 1P | P4
@@ -193,7 +193,7 @@ KEY:
 - $P(y=k|x)=\frac{p(x|k)P(k)}{\sum_jp(x|j)P(j)}$: likelihood times prior over the evidence [1]
 TRAP: Writing it without the denominator, or swapping $x$ and $y$.
 HABIT: definition
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#1-generative-classification-and-the-outlier-class-7-points
 ZH: 后验 = 类条件密度 × 先验 / 证据
 
 ### O-F25-1bc | outline | L06 | 4P | P1
@@ -206,7 +206,7 @@ KEY:
 - (c) in the tails the uniform class wins and tends to 1; classes 1, 2 fall back to 0; boundary 1/2 unchanged [1]
 TRAP: Drawing the uniform class as a bump, or leaving the tails of classes 1 and 2 at 1.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#1-generative-classification-and-the-outlier-class-7-points
 ZH: 两类后验是互补 sigmoid；加均匀类后尾部被均匀类吃掉
 
 ### O-F25-1d | outline | L06 | 2P | P8
@@ -217,7 +217,7 @@ KEY:
 - the uniform class has constant density, wins far away: outlier / reject / none-of-the-above class [1]
 TRAP: Answering "to balance the classes" or "for more training data".
 HABIT: goal
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#1-generative-classification-and-the-outlier-class-7-points
 ZH: 防止远离数据的点被过度自信地分到某一类；提供离群/拒绝类
 
 ### O-F25-2a | outline | L06 | 2P | P4
@@ -228,7 +228,7 @@ KEY:
 - $\hat\mu=\frac1N\sum_ix_i$, $\hat\Sigma=\frac1N\sum_i(x_i-\hat\mu)(x_i-\hat\mu)^T$ (or $N-1$) [1]
 TRAP: Forgetting the determinant in the normalisation, or using the true instead of the estimated mean.
 HABIT: precise
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#2-quadratic-discriminant-analysis-8-points
 ZH: 高斯密度含 (2π)^{-p/2}|Σ|^{-1/2}；样本均值与样本协方差
 
 ### O-F25-2b | outline | L06 | 3P | P3
@@ -240,7 +240,7 @@ KEY:
 - result: $-\frac12x^T(\Sigma_1^{-1}-\Sigma_2^{-1})x+(\Sigma_1^{-1}\mu_1-\Sigma_2^{-1}\mu_2)^Tx+c=0$ with $\log|\Sigma_k|$ and priors in $c$ [1]
 TRAP: Dropping $\log|\Sigma_k|$ or the priors, or calling the boundary linear in general (it is a quadric).
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#2-quadratic-discriminant-analysis-8-points
 ZH: 令两类判别函数相等，展开二次型；一般是二次曲面
 
 ### O-F25-2cd | outline | L06 | 3P | P9
@@ -252,7 +252,7 @@ KEY:
 - geometry: perpendicular bisector of $\mu_1\mu_2$, because $\|x-\mu_1\|=\|x-\mu_2\|$: nearest-mean classifier [1]
 TRAP: Saying "a line" in $p>2$, or a boundary through the origin or through $\mu_1$.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#2-quadratic-discriminant-analysis-8-points
 ZH: 同协方差退化为超平面(LDA)；单位协方差等先验是两均值的垂直平分面
 
 ### O-F25-3ab | outline | L15 | 3P | P1
@@ -264,7 +264,7 @@ KEY:
 - the axes are the columns of the decoder matrix $D$: $\hat x=z_1d_1+z_2d_2+b_D$ [1]
 TRAP: Reading the axes off the encoder rows only; only the decoder columns are guaranteed to lie in the plane.
 HABIT: precise
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca
 ZH: 4-2-4 全连接线性网络，x̂=D(Ex+b)；坐标轴在解码器矩阵的列
 
 ### O-F25-3c | outline | L15 | 1P | P4
@@ -274,7 +274,7 @@ KEY:
 - $\mathcal L=\sum_{i=1}^n\|x_i-\hat x_i\|_2^2=\sum_i\|x_i-D(Ex_i+b_E)-b_D\|^2$ [1]
 TRAP: Forgetting the sum over samples or the squared norm.
 HABIT: precise
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca
 ZH: 平方重构误差 Σ‖x−x̂‖²
 
 ### O-F25-3d | outline | L15, L01 | 2P | P2
@@ -285,7 +285,7 @@ KEY:
 - but $(D,E)\to(DA,A^{-1}E)$ for any invertible $A$ leaves the loss unchanged: the axes are any basis of that plane, not orthonormal or ordered by variance [1]
 TRAP: Answering "yes, it learns PCA" and forgetting the non-uniqueness of the basis.
 HABIT: both-directions
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca
 ZH: 子空间与 PCA 相同，但基不唯一（可乘可逆矩阵 A）
 
 ### O-F25-3e | outline | L02 | 2P | P11
@@ -296,7 +296,7 @@ KEY:
 - reason: for the squared loss the influence of a sample is linear in its residual; here it is bounded or vanishing [1]
 TRAP: Only naming a loss with no argument about the influence of outliers.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca
 ZH: 用增长慢于平方的损失（L1、Huber、Cauchy），因为影响函数有界或衰减
 
 ### O-F25-4 | outline | L15 | 2P | P3
@@ -307,7 +307,7 @@ KEY:
 - geometry: centroid (conditional mean $\mathbb E[x|E(x)=z]$) of the points sharing the code; off the data manifold, so reconstructions blur [1]
 TRAP: Claiming the decoder returns one of the points of $S$ rather than their mean.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#4-optimal-decoder-for-a-shared-code-2-points--sheet-7-exercise-4 · exams/EXAM_2024_25w-sheet07.md#2-understanding-decoders
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#4-optimal-decoder-for-a-shared-code-2-points--sheet-7-exercise-4 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#2-understanding-decoders
 ZH: 解码输出 = 共享同一编码的那些点的质心（条件均值），所以会模糊
 
 ### O-F25-5a | outline | L05 | 3P | P3
@@ -319,7 +319,7 @@ KEY:
 - dimensions: $M^TM$ is $P\times P$, $M^Ty$ is $P\times1$, so $\hat x$ is $P\times1$; unique even for $Q<P$ as $\lambda>0$ [1]
 TRAP: Writing $(MM^T+\lambda)^{-1}M^T$ (wrong shape) or skipping the dimension check.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#5-inverse-problems-and-regularized-estimators-6-points
 ZH: 令梯度为零得 (MᵀM+λI)⁻¹Mᵀy；λ>0 时 Q<P 也唯一
 
 ### O-F25-5b | outline | L04 | 1P | P5
@@ -329,7 +329,7 @@ KEY:
 - $Q\ge P$ with $\mathrm{rank}\,M=P$ (full column rank); for $Q<P$ the null space has dimension at least $P-Q$ and $x+v$ fits equally well [1]
 TRAP: Saying $Q=P$ always suffices; the equations must be linearly independent.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#5-inverse-problems-and-regularized-estimators-6-points
 ZH: 需要 Q≥P 且列满秩；否则零空间里任意加
 
 ### O-F25-5c | outline | L04 | 2P | P4
@@ -340,7 +340,7 @@ KEY:
 - entry $A_{ij}=1$ iff $j\equiv i\pmod{P/R}$; example $P=8,R=4$: $2\times8$; rank $P/R<P$, so heavily under-determined [1]
 TRAP: Writing a diagonal or $P\times P$ matrix.
 HABIT: example
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#5-inverse-problems-and-regularized-estimators-6-points
 ZH: A 是 R 个单位阵并排，形状 P/R×P；秩 P/R，欠定
 
 ### O-F25-6ab | outline | L12 | 3P | P13
@@ -352,7 +352,7 @@ KEY:
 - bias correction $\hat m=m/(1-\beta_1^t)$, $\hat v=v/(1-\beta_2^t)$; $\theta\leftarrow\theta-\eta\hat m/(\sqrt{\hat v}+\epsilon)$, all elementwise [1]
 TRAP: Saying "Adam converges faster" without a mechanism, or "no learning rate".
 HABIT: definition
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points
 ZH: Adam：逐参数自适应步长+动量；m、v 滑动平均，偏差修正，逐元素更新
 
 ### O-F25-6c | outline | L24 | 2P | P3
@@ -363,7 +363,7 @@ KEY:
 - chain rule gives $\nabla_{r_j}E=R^T\nabla_{r_j'}E'$, hence $\nabla_{r_j'}E(\bar r')=R\,\nabla_{r_j}E(\bar r)$: the gradient rotates like a vector [1]
 TRAP: Using $R^T$ instead of $R$ in the result, or treating the energy as a vector (it is a scalar).
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points
 ZH: E 旋转不变，链式法则得 ∇E(Rr)=R∇E(r)，梯度像向量一样转
 
 ### O-F25-6d | outline | L12,L24 | 2P | P6
@@ -374,7 +374,7 @@ KEY:
 - reason: a diagonal preconditioner in fixed axes does not commute with rotation (first step $-\eta\,\mathrm{sign}(g)$: length $\eta$ vs $\sqrt2\eta$ at 45°) [1]
 TRAP: Blaming momentum or the learning rate.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points
 ZH: 逐元素平方、开方、除法破坏旋转等变（对角预条件依赖坐标轴）
 
 ### O-F25-6e | outline | L12, L24 | 2P | P11
@@ -385,7 +385,7 @@ KEY:
 - step $\eta\,\hat m_j/(\sqrt{\hat v_j}+\epsilon)$: $\|g\|$ is rotation invariant, $\hat m_j$ rotates like a vector, so the step is equivariant [1]
 TRAP: Normalising each component separately (still elementwise) or making the gradient invariant instead of the scaling.
 HABIT: mechanism
-SRC: exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points
 ZH: 第二矩用旋转不变的标量 ‖g‖²，动量照常旋转，故步长等变
 
 ### O-S09-1a | outline | L18, L19 | 2P | P10
@@ -396,7 +396,7 @@ KEY:
 - going through $\hat x=Dz$ reconstructs the input, but only keys and values are needed; separate $D^K,D^V$ spend the $l$ dimensions where attention uses them [1]
 TRAP: Arguing that $W^KD$ is "not invertible" or "needs $x_t$".
 HABIT: mechanism
-SRC: exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#1-multi-head-latent-attention
 ZH: 两个线性映射乘积还是一个线性映射，没有表达力增益；且重构 x 不是目标
 
 ### O-S09-1b | outline | L18, L15 | 1P | P4
@@ -406,7 +406,7 @@ KEY:
 - $\min_{C,D}\sum_t\|x_t-DCx_t\|_2^2=\|X-DCX\|_F^2$: linear autoencoder, optimum is the PCA subspace [1]
 TRAP: Proposing a loss on $C$ alone or a cross-entropy loss.
 HABIT: precise
-SRC: exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#1-multi-head-latent-attention
 ZH: 线性自编码器的平方重构误差，最优解是 PCA 子空间
 
 ### O-S09-1c | outline | L18, L15 | 2P | P2
@@ -417,7 +417,7 @@ KEY:
 - only advantage is bookkeeping (dimension of $q$); the same scores follow from projecting the query down, $(D^{KT}q)^Tz_t$ [1]
 TRAP: "More dimensions means more information"; a linear lift cannot create information.
 HABIT: both-directions
-SRC: exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#1-multi-head-latent-attention
 ZH: 不会：k̂ 是 z 的线性函数，信息不增加；唯一好处是维度对齐
 
 ### O-S09-2bcd | outline | L12 | 3P | P4
@@ -429,7 +429,7 @@ KEY:
 - product: sends $\bar v_a\cdot d$ to $c$ and $\bar v_a\cdot c$ to $d$ (the other factor) [1]
 TRAP: Summing over parents, splitting the adjoint in halves, or sending the node's own value in the product rule.
 HABIT: precise
-SRC: exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation
 ZH: 伴随量=Σ子节点伴随×偏导；加法复制，乘法乘以另一个因子
 
 ### O-S09-2g | outline | L19 | 2P | P11
@@ -440,7 +440,7 @@ KEY:
 - justification: convex, unique minimum under $\sum_i\bar s_i=1$, differentiable; penalise the average, not each token, so routing stays sharp [1]
 TRAP: A per-token entropy bonus; it destroys specialisation.
 HABIT: goal
-SRC: exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation
 ZH: 惩罚平均分数 s̄ 偏离均匀（Σs̄² 或 KL），不是逐 token 的熵
 
 ### O-S09-2h | outline | L19 | 2P | P11
@@ -451,7 +451,7 @@ KEY:
 - $f_i$ is a count of indicators, not differentiable: treat it as a weight; gradient flows through $\bar s_i$ and pushes down scores of over-used experts [1]
 TRAP: Putting the non-differentiable count in the loss without saying how the gradient flows.
 HABIT: mechanism
-SRC: exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation
+SRC: exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation
 ZH: 损失 Σ f_i·s̄_i：f_i 是 Top-k 实际负载（不可导，当权重），梯度经 s̄_i 压低过载专家
 
 ### O-F20-2b | outline | L07 | 3P | P13
@@ -463,7 +463,7 @@ KEY:
 - predict: drop $x$ down all trees and take the majority vote (or averaged leaf frequencies) [1]
 TRAP: Describing plain bagging and forgetting the random feature subset per split.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#2-trees-10-points
 ZH: 自助采样 + 每次分裂随机特征子集 + 多数投票
 
 ### O-F20-2c | outline | L07 | 4P | P11
@@ -476,7 +476,7 @@ KEY:
 - retrain on all training data with it; keep a separate test set untouched [0.5]
 TRAP: Choosing hyperparameters on the test set, or not retraining after cross-validation.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#2-trees-10-points
 ZH: K 折：K−1 折训练、1 折验证，取平均误差最小的设置，再用全部训练数据重训
 
 ### O-F20-3a | outline | L06 | 2P | P1
@@ -488,7 +488,7 @@ KEY:
 - negative off-diagonal gives a negative tilt of the major axis (about 22° below the $X_1$ axis) [1]
 TRAP: A positive tilt (sign of off-diagonal ignored), or axes along the coordinate axes.
 HABIT: precise
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points
 ZH: 以 (−2,1) 为中心的椭圆，X1 方向更宽，主轴向右下倾斜
 
 ### O-F20-3bc | outline | L06 | 3P | P4
@@ -500,7 +500,7 @@ KEY:
 - total $p^2+3p+1$ (or $p^2+3p$ with known priors; state the convention) [1]
 TRAP: Counting $p^2$ per covariance matrix instead of $p(p+1)/2$, or forgetting the prior.
 HABIT: precise
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points
 ZH: QDA 参数数 2p + p(p+1) + 1 = p²+3p+1
 
 ### O-F20-3d | outline | L06 | 4P | P3
@@ -513,7 +513,7 @@ KEY:
 - in words: nearest-mean classifier, boundary is the perpendicular bisector hyperplane of the means [1]
 TRAP: Stopping at $\delta_1=\delta_2$ without simplifying, or calling the boundary quadratic.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points
 ZH: 方差项与先验消掉，变成最近均值分类，边界是均值连线的垂直平分面
 
 ### O-F20-4a | outline | L04 | 2P | P3
@@ -525,7 +525,7 @@ KEY:
 - $\hat\beta=(XX^T)^{-1}X\mathbf y$ (columns of $X$ are samples) [0.5]
 TRAP: Only quoting the formula; "re-derive" asks for the gradient step. State the layout of $X$.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#4-linear-regression-9-points
 ZH: 最小化 RSS，梯度为零得正规方程，β̂=(XXᵀ)⁻¹Xy
 
 ### O-F20-4b | outline | L04 | 3P | P4
@@ -537,7 +537,7 @@ KEY:
 - $\log p=-\frac N2\log(2\pi\sigma^2)-\frac1{2\sigma^2}\mathrm{RSS}$; the first term and $\sigma^2>0$ do not depend on $\beta$, so argmax = argmin RSS [1]
 TRAP: Forgetting to say why the constant and $\sigma^2$ drop out of the argmax.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#4-linear-regression-9-points
 ZH: 高斯噪声下对数似然 = −RSS/2σ² + 常数，所以最大似然等价最小二乘
 
 ### O-F20-4c | outline | L04 | 4P | P3
@@ -549,7 +549,7 @@ KEY:
 - gradient $-2X\boldsymbol\Sigma^{-1}(\mathbf y-X^T\beta)=0$ gives $\hat\beta=(X\boldsymbol\Sigma^{-1}X^T)^{-1}X\boldsymbol\Sigma^{-1}\mathbf y$ [1.5]
 TRAP: Writing $\boldsymbol\Sigma$ instead of $\boldsymbol\Sigma^{-1}$ in the estimator. Checks: $\boldsymbol\Sigma=\sigma^2I$ gives OLS, diagonal gives weighted least squares.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#4-linear-regression-9-points
 ZH: 广义最小二乘 β̂=(XΣ⁻¹Xᵀ)⁻¹XΣ⁻¹y；Σ=σ²I 退化为 OLS
 
 ### O-F20-5a | outline | L08 | 2P | P2
@@ -562,7 +562,7 @@ KEY:
 - (4) false: any positive-definite kernel works (Matérn, periodic, linear, ...) [0.5]
 TRAP: Confusing "Gaussian process" with "Gaussian kernel" (4) or with Gaussian inputs (1).
 HABIT: definition
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#5-gaussian-processes-6-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#5-gaussian-processes-6-points
 ZH: 1 假、2 真、3 真、4 假（核不必是高斯形）
 
 ### O-F20-5b | outline | L08 | 4P | P1
@@ -575,7 +575,7 @@ KEY:
 - legend: data, conditional mean, mean $\pm2$ sd, samples [1]
 TRAP: A mean that stays at the data level far from the data, or a variance band of constant width.
 HABIT: precise
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#5-gaussian-processes-6-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#5-gaussian-processes-6-points
 ZH: 均值穿过数据并回到 0；方差在数据处为 0；样本平滑且穿过数据
 
 ### O-F20-6 | outline | L06 | 3P | P4
@@ -587,7 +587,7 @@ KEY:
 - $P(D|+)=0.009/0.0585=2/13\approx0.15$ [1]
 TRAP: Answering 0.9, i.e. confusing $P(+|D)$ with $P(D|+)$; base rate matters.
 HABIT: precise
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#6-probabilities-and-bayes-theorem-3-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#6-probabilities-and-bayes-theorem-3-points
 ZH: 后验 = 0.009/0.0585 ≈ 0.15，别把似然当后验
 
 ### O-F20-7a | outline | L14 | 4P | P5
@@ -599,7 +599,7 @@ KEY:
 - (3) $512(4608+1)=2\,359\,808$; (4) $4096\cdot4096+4096=16\,781\,312$ [1.5]
 TRAP: Forgetting biases or the input channels, or using the spatial size in a conv count.
 HABIT: precise
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#7-neural-networks-8-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#7-neural-networks-8-points
 ZH: 卷积参数 C_out(9C_in+1)，全连接 m(n+1)，与图像大小无关
 
 ### O-F20-7b | outline | L10, L09 | 4P | P11
@@ -611,7 +611,7 @@ KEY:
 - output $\mathrm{step}(h_1-h_2-0.5)$; verify with a table over $s=0,1,2,3$ [1]
 TRAP: A single perceptron, or thresholds at integers with $\mathrm{step}(0)=0$ (e.g. $\mathrm{step}(s-1)$ misses $s=1$).
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#7-neural-networks-8-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#7-neural-networks-8-points
 ZH: 隐层两个阶跃单元数"至少1个/至少2个"，输出 h1−h2−0.5
 
 ### O-F20-9 | outline | L16, L02 | 6P | P8
@@ -624,5 +624,5 @@ KEY:
 - the jump at $o^*$: one outlier steals a centre and merges the stacks; squared loss is not robust, Lloyd can stay stuck [1]
 TRAP: Answering with the Lloyd fixed point $(0,\frac{100+o}{101})$ for all $o$.
 HABIT: mechanism
-SRC: exams/EXAM_2020-02_ML_Hamprecht.md#9-k-means--6-points
+SRC: exams/EXAM_19-20w_ML_Hamprecht.md#9-k-means--6-points
 ZH: 离群点先并入近的堆；o>1+√50.5≈8.1 时独占一个中心，两堆合并

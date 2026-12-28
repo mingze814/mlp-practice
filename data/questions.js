@@ -3651,7 +3651,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "DeepSeekMoE: $h_t'=u_t+\\sum_{i=1}^{N_s}\\mathrm{FFN}^{(s)}_i(u_t)+\\sum_{i=1}^{N_r}g_{i,t}\\mathrm{FFN}^{(r)}_i(u_t)$, gates $g_{i,t}=s_{i,t}$ if in Top-$K_r$ else $0$, $s_{i,t}=\\mathrm{softmax}_i(u_t^Te_i)$. Sketch the MoE with boxes, following the paths of $u_t$.",
-"src": "exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"src": "exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation",
 "task": "Describe the diagram: boxes, arrows, gates, sum.",
 "key": [
 {
@@ -3683,7 +3683,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "In the MoE of $h_t'=u_t+\\sum\\mathrm{FFN}^{(s)}_i(u_t)+\\sum g_{i,t}\\mathrm{FFN}^{(r)}_i(u_t)$ with Top-$K_r$ gates $g=\\mathrm{softmax}(u_t^Te_i)$: for one token, do all shared FFNs get gradient? All routed FFNs? Does the centroid $e_j$ of a non-selected routed expert get a gradient?",
-"src": "exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"src": "exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation",
 "task": "Answer the three questions using the sum and product node rules.",
 "key": [
 {
@@ -3715,7 +3715,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "In the Top-$K_r$ MoE gate $g_{i,t}=s_{i,t}$ if $s_{i,t}\\in\\mathrm{Top}K_r$ else $0$, suggest a drop-in replacement that gives gradient flow through all FFNs. What does it cost at inference?",
-"src": "exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"src": "exams/TUT_MLP_09.md#2-mixture-of-experts-and-backprop · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation",
 "task": "Write the replacement and the cost.",
 "key": [
 {
@@ -3742,7 +3742,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Name techniques from the lecture for each task: classification (3), regression (3), density estimation (2), clustering (2), dimension reduction (3).",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_2020-02_ML_Hamprecht.md#1-examples-11-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_19-20w_ML_Hamprecht.md#1-examples-11-points",
 "task": "Name the methods for each of the five tasks; no explanations needed.",
 "key": [
 {
@@ -3781,7 +3781,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "For classification, regression, density estimation, clustering and dimension reduction: is the task generally supervised or unsupervised?",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_2020-02_ML_Hamprecht.md#1-examples-11-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#1-tools-of-the-trade-9-points · exams/EXAM_19-20w_ML_Hamprecht.md#1-examples-11-points",
 "task": "Give the label for each of the five tasks.",
 "key": [
 {
@@ -3808,7 +3808,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Ten points in the $X_1$–$X_2$ plane. Triangles: (1.2,3.5), (2.7,8.7), (4.9,3.5), (5.6,1.6), (8.7,7.7). Crosses: (1.2,1.4), (2.2,5.8), (2.4,6.9), (2.5,2.7), (7.3,3.5). Design an axis-aligned classification tree that fits all points perfectly; draw the splits and the tree.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points · exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#2-decision-trees-8-points · exams/EXAM_19-20w_ML_Hamprecht.md#2-trees-10-points",
 "task": "Describe the sketch: the splits in order with thresholds, and the label of each leaf.",
 "key": [
 {
@@ -3839,7 +3839,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "(b) At most how many regions can a decision tree with $k$ internal nodes induce? Does this change with the tree topology? (c) A decision DAG with one root has layers of 1, 2, 2 internal nodes (k=5), every node linked to both nodes of the next layer, then 4 leaves. At most how many regions? Many features available.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#2-decision-trees-8-points",
 "task": "Give both numbers and the one-line argument for each.",
 "key": [
 {
@@ -3874,7 +3874,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "What added complication arises when training decision DAGs rather than decision trees?",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#2-decision-trees-8-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#2-decision-trees-8-points",
 "task": "Say the complication in one or two sentences.",
 "key": [
 {
@@ -3897,7 +3897,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "The softmax is the entropy-regularized solution of a particular linear program. Write down this linear program.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#3-regularized-linear-programs-2-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#3-regularized-linear-programs-2-points",
 "task": "Write the LP (objective and constraints), and say what the entropy term does.",
 "key": [
 {
@@ -3924,7 +3924,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "$X$ is $p\\times n$ (n samples), a few entries are NaN at random. (a) What does numpy.matmul(X, X.T) return? (b) Geometrically, what is the set of points compatible with a sample with one missing value, and with two? How is it oriented?",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Say the result of (a) and describe both sets in (b).",
 "key": [
 {
@@ -3955,7 +3955,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Imputation by the mean of other observations: should the mean for a NaN be taken along the row or the column of $X$ ($p$ features $\\times$ $n$ samples)? Argue and give the equation.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Say row or column, why, and write the formula.",
 "key": [
 {
@@ -3982,7 +3982,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "How would you estimate the scatter (covariance) matrix despite missing values, without imputation? Give precise formulae.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Write the estimators for the mean and for the entries of the matrix.",
 "key": [
 {
@@ -4013,7 +4013,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Data are Gaussian with estimated $\\mu,\\Sigma$. How do you get the distribution of a missing value, (i) if it is the only missing value of its sample, (ii) if it is one of several missing values of that sample?",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Write the conditional Gaussian and say what to condition on in each case.",
 "key": [
 {
@@ -4040,7 +4040,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Under which circumstances does imputation by linear regression differ substantially from mean imputation?",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Give the condition and the reason in one or two sentences.",
 "key": [
 {
@@ -4064,7 +4064,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Describe how you would implement imputation by linear regression (i) with few missing values (many complete columns), (ii) with many missing values. On what data do you train and evaluate the linear models?",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Describe the training data and the evaluation protocol for both regimes.",
 "key": [
 {
@@ -4095,7 +4095,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "For imputation, is standard or orthogonal linear regression (minimising squared shortest distances) more appropriate? Argue.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#4-imputation-12-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#4-imputation-12-points",
 "task": "Choose one and give the reason tied to the loss.",
 "key": [
 {
@@ -4118,7 +4118,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Query, key, value matrices $Q,K,V$ are all $p\\times n$ (columns are tokens). (a) Give the vectorised formula for scaled dot-product self-attention. (b) Is the softmax normalised over rows or columns of its argument? Explain why.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#5-self-attention-4-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#5-self-attention-4-points",
 "task": "Write the formula, name the normalised axis, and give the reason.",
 "key": [
 {
@@ -4149,7 +4149,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Self-attention needs quadratic time and quadratic memory in the length $n$. Show how to compute it with quadratic time but only linear space.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#5-self-attention-4-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#5-self-attention-4-points",
 "task": "Describe the procedure: what is looped over, what is kept, and the final formula.",
 "key": [
 {
@@ -4180,7 +4180,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "A network $z_{l+1}=a(W_lz_l+b_l)$ with twice-differentiable activation $a$ has scalar input and output. Conditions: (i) all $W_l\\ge0$; (ii) all $b_l\\ge0$; (iii) $a$ convex; (iv) $a$ non-decreasing. Which minimal subset guarantees an input-convex network? Justify, with counterexamples.",
-"src": "exams/EXAM_2023-02_MLPh_Hamprecht.md#6-input-convex-neural-networks-8-points",
+"src": "exams/EXAM_22-23w_MLPh_Hamprecht.md#6-input-convex-neural-networks-8-points",
 "task": "State the subset, the induction step with the chain rule, and one counterexample per needed condition.",
 "key": [
 {
@@ -4215,7 +4215,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Give the formula for the class posterior in generative classification, with features $x$ and class label $y$.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#1-generative-classification-and-the-outlier-class-7-points",
 "task": "Write Bayes' formula and name every factor.",
 "key": [
 {
@@ -4238,7 +4238,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Two classes have bell-shaped class-conditional densities $p(x|1)$ and $p(x|2)$ with priors. (b) Sketch the posteriors of the two classes. (c) Add a third, unnormalised, uniform class and sketch the posteriors of all three.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#1-generative-classification-and-the-outlier-class-7-points",
 "task": "Describe both sketches: axes, shapes, crossing points and tail behaviour.",
 "key": [
 {
@@ -4273,7 +4273,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "What is the purpose of adding an unnormalised uniform distribution as an extra class in generative classification of two classes?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#1-generative-classification-and-the-outlier-class-7-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#1-generative-classification-and-the-outlier-class-7-points",
 "task": "Say what goes wrong without it and what the extra class gives you.",
 "key": [
 {
@@ -4300,7 +4300,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Give the multivariate Gaussian density with covariance $\\Sigma$ including its normalisation constant. How do you estimate mean and covariance from $N$ training samples?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#2-quadratic-discriminant-analysis-8-points",
 "task": "Write the density and the two estimators.",
 "key": [
 {
@@ -4327,7 +4327,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Derive the decision boundary of QDA for two classes with Gaussian class models $\\mathcal N(\\mu_k,\\Sigma_k)$ and priors $P(k)$.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#2-quadratic-discriminant-analysis-8-points",
 "task": "Say where you start, what you expand, and what the final boundary looks like.",
 "key": [
 {
@@ -4358,7 +4358,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "(c) To which form does the QDA boundary specialise when both classes share the covariance $\\Sigma$? (d) Give the boundary for equal priors and $\\Sigma_1=\\Sigma_2=\\mathbb 1$, describe it geometrically and justify it.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#2-quadratic-discriminant-analysis-8-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#2-quadratic-discriminant-analysis-8-points",
 "task": "Name the form in (c); in (d) write the equation and describe the geometry with the reason.",
 "key": [
 {
@@ -4389,7 +4389,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Data have dimension $p>2$. A linear autoencoder has a linear encoder layer with 2 neurons and a linear decoder layer with $p$ neurons. (a) Sketch the network for $p=4$ and describe it by one linear-algebra formula. (b) Where can you read off the directions of the two axes spanning the projection plane?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca",
 "task": "Describe the sketch and the formula, then say where the axes sit.",
 "key": [
 {
@@ -4420,7 +4420,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Standard autoencoders use the squared reconstruction error. Give its formula.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca",
 "task": "Write the loss for $n$ samples.",
 "key": [
 {
@@ -4444,7 +4444,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "The linear 2-neuron autoencoder has been trained successfully with squared reconstruction loss. Are the axes spanning its projection plane necessarily identical to the PCA axes?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca",
 "task": "Answer yes or no, and say what is the same and what is not.",
 "key": [
 {
@@ -4471,7 +4471,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "The data contain outliers and you want to robustify the search for a good subspace with the autoencoder. Which loss would you use, and why?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_2024_25w-sheet07.md#1-autoencoders-and-pca",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#3-autoencoder-and-pca-8-points--sheet-7-exercise-3 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#1-autoencoders-and-pca",
 "task": "Name a loss and give the influence argument.",
 "key": [
 {
@@ -4498,7 +4498,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "A deep MLP autoencoder is trained with squared reconstruction error. The encoder is fixed; the decoder is trained from scratch. A set $S$ of training points all map to the same latent code $z$ and no other point does. Derive $D(E(x_i))$ for $i\\in S$ and interpret it geometrically.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#4-optimal-decoder-for-a-shared-code-2-points--sheet-7-exercise-4 · exams/EXAM_2024_25w-sheet07.md#2-understanding-decoders",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#4-optimal-decoder-for-a-shared-code-2-points--sheet-7-exercise-4 · exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet07.md#2-understanding-decoders",
 "task": "Write the loss, the derivative step and the result with its meaning.",
 "key": [
 {
@@ -4525,7 +4525,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Inverse problem $y=Mx+n$ with $x\\in\\mathbb R^P$, $M\\in\\mathbb R^{Q\\times P}$, $y\\in\\mathbb R^Q$. Differentiate $\\|y-Mx\\|_2^2+\\lambda\\|x\\|_2^2$ with respect to $x$ and derive the regularised estimator. Check the dimension of every factor.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#5-inverse-problems-and-regularized-estimators-6-points",
 "task": "Give the gradient, the estimator, the dimension check, and why it is well defined for $Q<P$.",
 "key": [
 {
@@ -4556,7 +4556,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Given $Q$ equations and $P$ unknowns ($y=Mx$), how many equations $Q$ are needed for a unique solution?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#5-inverse-problems-and-regularized-estimators-6-points",
 "task": "Give the number and the rank argument.",
 "key": [
 {
@@ -4579,7 +4579,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "MRI subsampling by factor $R$ overlays $R$ shifted copies of the image: $[Az]_i=\\sum_{r=0}^{R-1}z_{i+rP/R}$, $1\\le i\\le P/R$, $z\\in\\mathbb R^P$. Give an explicit expression for $A$.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#5-inverse-problems-and-regularized-estimators-6-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#5-inverse-problems-and-regularized-estimators-6-points",
 "task": "Describe the block structure and shape of $A$, and say what its rank means.",
 "key": [
 {
@@ -4606,7 +4606,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "(a) Name two advantages of Adam over stochastic gradient descent. (b) Write the Adam equations and explain every symbol.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points",
 "task": "Give two advantages with mechanism, then the update equations with the role of each symbol.",
 "key": [
 {
@@ -4637,7 +4637,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "$E(\\bar r_1,\\dots,\\bar r_N)$ is the rotation-invariant potential energy of $N$ particles. Show how the gradient $\\nabla_{r_j}E$ transforms under $\\bar r_k'=R\\bar r_k$, $R^TR=\\mathbb 1$.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points",
 "task": "Write the invariance statement, the chain-rule step and the result.",
 "key": [
 {
@@ -4665,7 +4665,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Which operations in Adam break rotation equivariance of the step, and why?",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points",
 "task": "Name the offending operations and the reason, with one example.",
 "key": [
 {
@@ -4693,7 +4693,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Suggest and explain a rotation-equivariant adaptation of Adam for particle positions $r_j\\in\\mathbb R^3$.",
-"src": "exams/EXAM_2025-03_MLPh_Hamprecht.md#6-adam-and-rotation-equivariance-9-points",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_2nd-sitting.md#6-adam-and-rotation-equivariance-9-points",
 "task": "Write the changed second-moment update and the argument for equivariance.",
 "key": [
 {
@@ -4721,7 +4721,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Multi-head latent attention compresses with $z_t=Cx_t$ ($l<p$) and decompresses with $\\hat k_t=D^Kz_t$, $\\hat v_t=D^Vz_t$. Why did DeepSeek not instead use $\\hat k_t=W^KDz_t$, $\\hat v_t=W^VDz_t$ with the usual projections $W^K,W^V$ and one decoder $D$?",
-"src": "exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#1-multi-head-latent-attention",
 "task": "Give two reasons.",
 "key": [
 {
@@ -4749,7 +4749,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "What training-time objective would find $C,D$ in $z_t=Cx_t$, $\\hat x_t=Dz_t$ with minimal loss of information?",
-"src": "exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#1-multi-head-latent-attention",
 "task": "Write the objective and name the solution.",
 "key": [
 {
@@ -4773,7 +4773,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Is there an advantage in linearly projecting the latent $z_t$ back to the original dimension $p$ (other than compatibility with Llama)? Does $\\hat k_t$ hold more information than $z_t$?",
-"src": "exams/EXAM_2024_25w-sheet09.md#1-multi-head-latent-attention",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#1-multi-head-latent-attention",
 "task": "Answer yes or no, with the reason and the only real advantage.",
 "key": [
 {
@@ -4800,7 +4800,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "In reverse-mode backpropagation on a computational graph: (b) give the adjoint at node $v_a$ with children $\\mathcal C(a)$; what message does a node send to its parents if it is (c) a sum $c+d$, (d) a product $c\\cdot d$?",
-"src": "exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation",
 "task": "Write the adjoint formula and the message of each node type.",
 "key": [
 {
@@ -4831,7 +4831,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Suggest a regularisation side loss favouring balanced average scores $\\bar s_i=\\frac1n\\sum_ts_{i,t}$ across a large corpus. Justify your choice.",
-"src": "exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation",
 "task": "Write the loss and say why it is minimal at balance.",
 "key": [
 {
@@ -4858,7 +4858,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Suggest a regularisation side loss that balances the actual usage of experts across a large corpus under Top-$k$ routing, not just the scores.",
-"src": "exams/EXAM_2024_25w-sheet09.md#2-mixture-of-experts-and-backpropagation",
+"src": "exams/EXAM_24-25w_MLPh_Hamprecht_25-26w-sheet09.md#2-mixture-of-experts-and-backpropagation",
 "task": "Write the loss and explain how a gradient reaches the scores.",
 "key": [
 {
@@ -4885,7 +4885,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Describe how a single tree is generalised to a random forest, and how the forest predicts the class of a test point in a two-class problem.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#2-trees-10-points",
 "task": "Describe the training recipe and the prediction rule.",
 "key": [
 {
@@ -4916,7 +4916,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Name two hyperparameters of the random forest and explain how cross-validation is used to choose them, i.e. how cross-validation works.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#2-trees-10-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#2-trees-10-points",
 "task": "Name two and describe the full cross-validation procedure.",
 "key": [
 {
@@ -4951,7 +4951,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Sketch the density of the Gaussian $\\mathcal N(\\mu,\\Sigma)$ with $\\mu=(-2,1)^T$ and $\\Sigma=\\begin{pmatrix}3&-1\\\\-1&1\\end{pmatrix}$.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
 "task": "Describe the contour sketch: centre, elongation, tilt.",
 "key": [
 {
@@ -4982,7 +4982,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "(b) Write the density of a $p$-dimensional multivariate normal (normalisation constant may be ignored). (c) Give the precise number of parameters to fit a two-class QDA in $p$ dimensions.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
 "task": "Write the exponent and count the parameters.",
 "key": [
 {
@@ -5013,7 +5013,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Two-class QDA with identical isotropic covariance $\\sigma^2\\mathbb 1$ and equal priors. Derive the resulting classifier and describe its decision rule in words.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#3-quadratic-discriminant-analysis-9-points",
 "task": "Say what cancels, write the linear rule and describe it in words.",
 "key": [
 {
@@ -5048,7 +5048,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Model $y_n=\\beta^T\\mathbf x_n+\\varepsilon_n$ with i.i.d. errors of mean zero and variance $\\sigma^2$. State the objective and re-derive the estimator $\\hat\\beta$.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#4-linear-regression-9-points",
 "task": "Write the objective, the gradient step and the estimator.",
 "key": [
 {
@@ -5079,7 +5079,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Now the errors are Gaussian, $\\varepsilon_n\\sim\\mathcal N(0,\\sigma^2)$. Give $p(y_n)$ and the joint $p(\\mathbf y)$ and show that maximising the log-likelihood is equivalent to the least-squares objective.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#4-linear-regression-9-points",
 "task": "Write the distributions, the log-likelihood, and the equivalence argument.",
 "key": [
 {
@@ -5110,7 +5110,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Errors are correlated: $\\boldsymbol\\varepsilon\\sim\\mathcal N(0,\\boldsymbol\\Sigma)$ with $N\\times N$ covariance $\\boldsymbol\\Sigma$. Derive the optimiser $\\hat\\beta$ by maximising the log of $p(\\mathbf y)$.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#4-linear-regression-9-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#4-linear-regression-9-points",
 "task": "Write $p(\\mathbf y)$, the objective to minimise, the gradient and the estimator.",
 "key": [
 {
@@ -5141,7 +5141,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "True or false about Gaussian processes: (1) the features always follow a normal distribution; (2) each individual observation $y$ is normal; (3) the observations are jointly normal; (4) the covariance function is always Gaussian shaped.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#5-gaussian-processes-6-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#5-gaussian-processes-6-points",
 "task": "Say true or false for each of the four statements.",
 "key": [
 {
@@ -5176,7 +5176,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Fit a zero-mean GP with an RBF covariance (length scale about 0.7, prior variance 1) to three noise-free observations: $(1,0.8)$, $(1.5,-0.3)$, $(7,0.53)$. Draw several realisations, the conditional mean and variance, with a legend.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#5-gaussian-processes-6-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#5-gaussian-processes-6-points",
 "task": "Describe the sketch: axes, the mean curve, the variance band, the sample paths.",
 "key": [
 {
@@ -5211,7 +5211,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "Prior prevalence of a disease is 1 %. A test has sensitivity 90 % ($P(+|D)=0.9$) and gives a positive result for 5 % of healthy people. Compute the posterior probability of disease given a positive test.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#6-probabilities-and-bayes-theorem-3-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#6-probabilities-and-bayes-theorem-3-points",
 "task": "Write Bayes' formula with the evidence term and give the number.",
 "key": [
 {
@@ -5242,7 +5242,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "VGG16 with $3\\times3$ filters, bias terms included. Parameters mapping (1) the RGB input to layer 1 (64 channels), (2) layer 1 to layer 2 (64 to 64 channels), (3) layer 9 to layer 10 (512 to 512 channels), (4) layer 14 to layer 15 (dense $4096\\to4096$).",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#7-neural-networks-8-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#7-neural-networks-8-points",
 "task": "State the counting formulas and the four numbers.",
 "key": [
 {
@@ -5274,7 +5274,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "$f(x,y,z)\\in\\{0,1\\}$ for binary inputs equals 1 iff exactly one input is 1. Design a multilayer perceptron with step activation ($\\mathrm{step}(t)=1$ for $t>0$) representing $f$.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#7-neural-networks-8-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#7-neural-networks-8-points",
 "task": "Say why one unit is not enough, then give weights and biases of the hidden and output units.",
 "key": [
 {
@@ -5306,7 +5306,7 @@ window.QUESTIONS = [
 "type": "outline",
 "level": 0,
 "q": "1-D data: 100 points at $x=0$, 100 points at $x=1$, plus one outlier $o\\ge0$. For $k$-means with $k=2$ give the optimal centres as a function of $o$.",
-"src": "exams/EXAM_2020-02_ML_Hamprecht.md#9-k-means--6-points",
+"src": "exams/EXAM_19-20w_ML_Hamprecht.md#9-k-means--6-points",
 "task": "Say when the outlier joins which stack, when it gets its own centre, and the switch point.",
 "key": [
 {
