@@ -1,8 +1,9 @@
 (function () {
 "use strict";
 var QS = window.QUESTIONS || [], LECS = window.LECTURES || [];
-var KEY = "mlp-practice-v1", DAYS = [0, 1, 3, 7, 21], DAY = 86400000;
-var TYPES = [["recall", "Recall", "回忆"], ["outline", "Outline", "提纲"], ["term", "Term ⇄ Symbol", "术语⇄符号"], ["calc", "Symbol ⇄ Computation", "符号⇄计算"], ["pic", "Symbol ⇄ Picture", "符号⇄物理图像"]];
+// v2 (2026-12-28): fresh start with the recall/outline-only bank; progress under the v1 key is ignored.
+var KEY = "mlp-practice-v2", DAYS = [0, 1, 3, 7, 21], DAY = 86400000;
+var TYPES = [["recall", "Recall", "回忆"], ["outline", "Outline", "提纲"], ["term", "Term ⇄ Symbol", "术语⇄符号"], ["calc", "Symbol ⇄ Computation", "符号⇄计算"], ["pic", "Symbol ⇄ Picture", "符号⇄物理图像"]].filter(function (t) { return QS.some(function (q) { return q.type === t[0]; }); });
 var MODES = [["smart", "Smart (spaced repetition)", "智能复习"], ["new", "New only", "只做新题"], ["mistakes", "Mistakes only", "只做错题"], ["random", "Random", "随机"]];
 var EXAM_FOCUS = ["SURVEY", "L06", "L04", "L05", "L12", "L07", "L18", "L19", "L15", "L01", "L02", "L10", "L17", "L24"];
 var GRADES = [["again", "Again", "重来"], ["hard", "Hard", "模糊"], ["good", "Good", "会了"]];
@@ -12,7 +13,7 @@ var BYID = {}; QS.forEach(function (q) { BYID[q.id] = q; });
 var LEC_IDS = LECS.map(function (l) { return l.id; });
 
 // ---------- storage ----------
-function defaults() { return { v: 1, cards: {}, flags: {}, days: {}, prefs: { types: ["recall", "outline", "term", "pic"], lecs: EXAM_FOCUS.filter(function (id) { return LEC_IDS.indexOf(id) >= 0; }), mode: "smart", size: "q10" } }; }
+function defaults() { return { v: 1, cards: {}, flags: {}, days: {}, prefs: { types: ["recall", "outline"], lecs: EXAM_FOCUS.filter(function (id) { return LEC_IDS.indexOf(id) >= 0; }), mode: "smart", size: "q10" } }; }
 var store = load();
 function load() {
   var d = defaults();
@@ -117,7 +118,7 @@ function vHome() {
     return '<button class="chip wide' + (p.mode === m[0] ? " on" : "") + '" data-act="mode" data-v="' + m[0] + '">' + m[1] + " <span class=\"sub\" style=\"color:inherit\">" + m[2] + "</span></button>"; }).join("") + "</div>";
   h += '<h2>Question type 题型</h2><div class="chips">' + TYPES.map(function (t) {
     return '<button class="chip wide' + (p.types.indexOf(t[0]) >= 0 ? " on" : "") + '" data-act="type" data-v="' + t[0] + '">' + t[1] + " " + t[2] + "</button>"; }).join("") + "</div>";
-  h += '<h2>Lectures 讲座</h2><div class="quick"><button class="focus" data-act="lecs" data-v="exam">Exam focus 考试重点</button><button data-act="lecs" data-v="all">all</button><button data-act="lecs" data-v="none">none</button><button data-act="lecs" data-v="L01-L10">L01–L10</button><button data-act="lecs" data-v="L11-L25">L11–L25</button><button data-act="lecs" data-v="A">A1–A9</button></div><div class="grid">';
+  h += '<h2>Lectures 讲座</h2><div class="quick"><button class="focus" data-act="lecs" data-v="exam">Exam focus 考试重点</button><button data-act="lecs" data-v="all">all</button><button data-act="lecs" data-v="none">none</button><button data-act="lecs" data-v="L01-L10">L01–L10</button><button data-act="lecs" data-v="L11-L25">L11–L25</button></div><div class="grid">';
   LEC_IDS.forEach(function (id) {
     var qs = QS.filter(function (q) { return inLecs(q, [id]); }), m = qs.filter(function (q) { return mastered(q.id); }).length;
     h += '<button class="chip' + (id === "SURVEY" ? " survey" : "") + (p.lecs.indexOf(id) >= 0 ? " on" : "") + (qs.length ? "" : " empty") + '" data-act="lec" data-v="' + id + '">' + (id === "SURVEY" ? "Method survey 方法清单" : id) + "<small>" + m + "/" + qs.length + "</small></button>";

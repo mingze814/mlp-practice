@@ -14,6 +14,7 @@ Icons: `python3 tools/make_icons.py`. Recall cards: `python3 tools/import_recall
 
 ## Study strategy
 The exam rewards *producing* answers (derive, argue, write formulas, name methods), not recognising them. So work in this order:
-**recall cards** (say the answer aloud first, then reveal and grade Again / Hard / Good) and **outline cards** (say the 2–4 grading points of a real exam part, then compare with the KEY list and its trap) come first; the default for new users is
-recall + outline + term + pic on the exam-focus lectures. Use the **MCQ** types (term / calc / pic) afterwards to harden the traps and the symbol-to-picture translations.
-Cards use the same Leitner boxes as MCQs: Again = back to box 0, Hard = stay in the box, Good = next box.
+**recall cards** (say the answer aloud first, then reveal and grade Again / Hard / Good) and **outline cards** (say the 2–4 grading points of a real exam part, then compare with the KEY list and its trap) are the only types in the app since 2026-12-28 (329 cards).
+The 702 **MCQs** (term / calc / pic) predate the exam-style analysis: they stay in `questions/` and are validated, but not published. `PUBLISH_TYPES` in `build.py` controls this.
+Stable IDs do not mean the bank only grows: a card can be retired at any time; just never reuse its ID for another question.
+Cards use Leitner boxes: Again = back to box 0, Hard = stay in the box, Good = next box.

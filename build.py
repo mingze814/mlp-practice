@@ -24,6 +24,9 @@ FILE_LEC = {"L15": "L26", "L16": "L15"}
 TYPES = ("term", "calc", "pic")
 CARD_TYPES = ("recall", "outline")
 ALL_TYPES = CARD_TYPES + TYPES
+# Only these types go into the app (2026-12-28). The MCQs were written before the exam style was known; they stay in
+# questions/ and are still validated. To bring them back: PUBLISH_TYPES = ALL_TYPES.
+PUBLISH_TYPES = CARD_TYPES
 LEC_TAG = re.compile(r"^(L(0[1-9]|1\d|2[0-6])|SURVEY)$")
 HABITS = ("definition", "mechanism", "both-directions", "goal", "example", "precise")
 HDR = re.compile(r"^###\s+(\S+)\s*\|\s*(\w+)\s*\|\s*(\d+)\s*$")
@@ -242,8 +245,9 @@ def main():
         print(f"\n{len(errors)} error(s); data not written.", file=sys.stderr)
         sys.exit(1)
     for x in allq: x.pop("_ln"); x.pop("_path")
+    allq = [x for x in allq if x["type"] in PUBLISH_TYPES]
     stems = {t for x in allq for t in x.get("lecs", [x["lec"]])}
-    lectures = [{"id": k, "title": v} for k, v in sorted(TITLES.items(), key=lambda kv: sort_key(kv[0]))]
+    lectures = [{"id": k, "title": v} for k, v in sorted(TITLES.items(), key=lambda kv: sort_key(kv[0])) if k in stems]
     for s in sorted(stems - set(TITLES), key=sort_key): lectures.append({"id": s, "title": s})
     data = ("window.QUESTIONS = " + json.dumps(allq, ensure_ascii=False, indent=0) + ";\n"
             "window.LECTURES = " + json.dumps(lectures, ensure_ascii=False) + ";\n")
